@@ -1,0 +1,43 @@
+/* Orders: the emails in a row, and the open one beside what was read from it. */
+
+.order-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 8px; margin-bottom: 16px; overflow-x: auto; }
+.order-tabs button { padding: 11px 16px; border: 1px solid transparent; border-radius: 12px; background: #e9ebf1; text-align: left; white-space: nowrap; }
+.order-tabs button:hover { background: #e2e5ec; }
+.order-tabs button[aria-pressed="true"] { border-color: var(--accent); background: var(--paper); }
+.order-tabs :is(b, small) { display: block; }
+.order-tabs button:focus-visible { outline-offset: -2px; }
+
+.reading { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: start; }
+.email-text { margin-top: 20px; font-size: 20px; line-height: 1.7; letter-spacing: -0.01em; white-space: pre-line; }
+.email-text mark { padding: 3px 0; background: var(--accent-soft); color: inherit; box-shadow: inset 0 -1.5px 0 var(--accent); transition: background-color 150ms; }
+.email-text mark[data-active] { background: #ffe58a; }
+
+.request { display: flex; flex-direction: column; align-items: stretch; gap: 26px; }
+.request-line { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.request-line h3 { font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; }
+.request-line > :not(h3, .link) { grid-column: 1 / -1; }
+.request-line > p { margin-top: 2px; color: var(--ink-2); }
+
+.request-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 12px 0 6px; }
+.request-note { color: var(--ink-3); }
+
+.missing-fact { padding: 16px 20px 20px; border-radius: 14px; background: var(--accent-soft); }
+.missing-fact h3 { font-size: 17px; }
+.missing-fact div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.missing-fact .field { flex: 0 1 180px; }
+.missing-fact .field :is(input, select) { height: 42px; }
+
+.request footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.request footer .btn { height: 46px; }
+.request-done a { color: var(--accent); }
+.paste { display: grid; gap: 16px; }
+
+@media (max-width: 1100px) {
+  .reading { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .order-tabs { margin-inline: -16px; padding-inline: 16px; }
+  .email-text { margin-top: 14px; font-size: 18px; line-height: 1.6; }
+  .request-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .request footer .btn-primary { flex: 1 0 100%; }
+}

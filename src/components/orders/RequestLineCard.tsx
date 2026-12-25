@@ -1,0 +1,49 @@
+import { useState } from "react";
+import { count, plainRange } from "@/lib/format";
+import { lineTimes, type OrderContext, type RequestLine } from "@/lib/orders";
+import { ROLES } from "@/lib/roles";
+import { clockText, shortDate } from "@/lib/time";
+import { LineControl, LINE_FIELDS } from "./LineControl";
+
+type RequestLineCardProps = {
+  line: RequestLine;
+  context: OrderContext;
+  isLocked: boolean;
+  isActive: boolean;
+  onChange: (line: RequestLine) => void;
+  onActive: (id: string | null) => void;
+};
+
+function peopleText({ people, role }: RequestLine) {
+  const [one, many] = role ? ROLES[role].people : ["person", "people"];
+  return people ? count(people, one, many) : `Some ${many}`;
+}
+
+/** Only what is known. Facts the email left out are asked below, so they are not repeated here. */
+function whenAndWhere(line: RequestLine, { sites }: OrderContext) {
+  const times = lineTimes(line);
+  const start = line.starts && line.date ? `from ${clockText(`${line.date}T${line.starts}`)}` : null;
+  return [line.date && shortDate(line.date), times ? plainRange(times.startsAt, times.endsAt) : start, sites.find((s) => s.id === line.siteId)?.name].filter(Boolean).join(", ");
+}
+
+/** One shift request in plain words. A person can correct every field. */
+export function RequestLineCard({ line, context, isLocked, isActive, onChange, onActive }: RequestLineCardProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  return (
+    <article className="request-line" data-active={isActive || undefined} onMouseEnter={() => onActive(line.id)} onMouseLeave={() => onActive(null)}>
+      <h3>{peopleText(line)}</h3>
+      {!isLocked && <button className="link" onClick={() => setIsEditing(!isEditing)}>{isEditing ? "Done" : "Change"}</button>}
+      <p>{whenAndWhere(line, context)}</p>
+      {isEditing && (
+        <div className="request-fields">
+          {LINE_FIELDS.map(({ field, label }) => (
+            <label key={field} className="field" data-field={field}>
+              <span>{label}</span>
+              <LineControl field={field} value={line[field]} context={context} onChange={(value) => onChange({ ...line, [field]: value })} />
+            </label>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}

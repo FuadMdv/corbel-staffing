@@ -1,0 +1,43 @@
+/* The selected seat: the best person for it, the people being asked, or the one who has it. */
+
+.seat-card { display: flex; flex-direction: column; gap: 16px; }
+
+.person-line { display: flex; align-items: center; gap: 14px; }
+.person-line .avatar { width: 48px; height: 48px; font-size: 16px; }
+.person-line > :nth-child(2) { flex: 1; min-width: 0; }
+.person-line :is(h2, h3) { font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
+.person-line p { font-size: 15px; color: var(--ink-3); white-space: nowrap; }
+.person-line p strong { margin-right: 3px; font-size: 34px; line-height: 1.1; letter-spacing: -0.035em; color: var(--ink); }
+
+.reasons li, .seat-footer p { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.reasons svg, .seat-footer p svg { color: var(--ink-3); }
+
+.seat-footer { display: grid; gap: 12px; margin-top: -16px; }
+.seat-footer strong { margin-left: auto; font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; }
+.seat-footer .btn { height: 46px; padding: 0 22px; }
+
+.crew-list { padding-top: 16px; border-top: 1px solid var(--line); }
+.crew-list h3 { font-size: 15px; font-weight: 400; color: var(--ink-3); }
+.crew-list ul { margin: 6px -8px 0; }
+.crew-list :is(button, a) { display: flex; align-items: center; gap: 12px; width: 100%; padding: 5px 8px; border: 0; border-radius: 10px; background: none; color: inherit; text-align: left; text-decoration: none; }
+.crew-list :is(button, a):hover { background: var(--soft); }
+.crew-list .avatar { width: 32px; height: 32px; }
+.crew-list b { margin-left: auto; font-weight: 500; }
+
+/* ---------- People being asked ---------- */
+
+.asking { display: grid; gap: 20px; }
+.up-next { display: flex; flex-direction: column; gap: 6px; }
+.up-next .btn { margin-top: 6px; }
+.queue { display: grid; align-content: start; gap: 12px; }
+.queue li + li { padding-top: 12px; border-top: 1px solid var(--line); }
+.offer-link { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; color: var(--ink-3); }
+.offer-link:hover { background: var(--frame); color: var(--ink); }
+.queue blockquote { margin-top: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--frame); font-size: 15px; line-height: 1.4; }
+.queue .person-line h3 { font-size: 18px; }
+.queue .person-line .avatar { width: 40px; height: 40px; font-size: 14px; }
+.queue blockquote small { display: block; margin-top: 3px; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.answers .btn { height: 36px; padding: 0 6px; font-size: 15px; }
+.up-next h3 { font-size: 15px; }
+.up-next li { display: flex; justify-content: space-between; height: 36px; align-items: center; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }

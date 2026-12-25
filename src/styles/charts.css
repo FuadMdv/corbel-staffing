@@ -1,0 +1,34 @@
+/* Columns over a scale, and the bar with "5 of 6" in tables. */
+
+.chart { --plot: 150px; --label: 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding-top: 34px; }
+.chart-scale { display: flex; flex-direction: column; justify-content: space-between; height: calc(var(--plot) + 20px); margin-block: -10px; font-size: 14px; line-height: 20px; color: var(--ink-3); text-align: right; }
+
+/* Three hairlines: the top, the middle and the ground. */
+.chart-columns { display: flex; background: linear-gradient(var(--line) 0 0) 0 0 / 100% 1px, linear-gradient(var(--line) 0 0) 0 calc(var(--plot) / 2) / 100% 1px, linear-gradient(var(--line-strong) 0 0) 0 var(--plot) / 100% 1px; background-repeat: no-repeat; }
+.chart-columns button { position: relative; flex: 1; min-width: 0; padding: 0; border: 0; background: none; }
+.chart-plot { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; height: var(--plot); }
+.chart-plot i { width: min(58%, 34px); border-radius: 3px; background: var(--filled); }
+.chart-plot i[data-missing] { background: var(--empty); }
+.chart-plot i:first-of-type { border-radius: 7px 7px 3px 3px; }
+.chart-label { display: flex; justify-content: center; align-items: flex-end; height: var(--label); font-size: 14px; line-height: 1; color: var(--ink-3); white-space: nowrap; }
+[aria-pressed="true"] > .chart-label { font-weight: 500; color: var(--ink); }
+
+.chart-tip { position: absolute; bottom: calc(100% + 4px); left: 50%; z-index: 2; display: none; padding: 5px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.35; white-space: nowrap; transform: translateX(-50%); }
+.chart-columns [aria-pressed="true"] .chart-tip, .chart-columns button:hover .chart-tip { display: block; }
+.chart-columns:has(button:hover) button:not(:hover) .chart-tip { display: none; }
+/* Near the edges the note stays inside the chart. */
+.chart-columns button:nth-child(-n + 3) .chart-tip { left: 0; transform: none; }
+.chart-columns button:nth-last-child(-n + 3) .chart-tip { right: 0; left: auto; transform: none; }
+
+.legend { display: flex; gap: 18px; font-size: 15px; color: var(--ink-3); }
+.legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 4px; background: var(--filled); }
+.legend [data-missing]::before { background: var(--empty); }
+
+.fill-bar { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.fill-bar > span { flex: 1; min-width: 40px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.fill-bar i { display: block; height: 100%; border-radius: 4px; background: var(--filled); transition: width 250ms; }
+
+@media (max-width: 860px) {
+  .chart { gap: 10px; }
+  .chart-label:not([data-main]) { visibility: hidden; }
+}

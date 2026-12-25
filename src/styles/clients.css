@@ -1,0 +1,36 @@
+/* Clients: one table under the chart. One client: rates and do-not-return list. */
+
+.client-table table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.client-table th { padding: 8px 0; font-size: 14px; font-weight: 400; color: var(--ink-3); text-align: left; }
+.client-table td { height: 50px; padding: 0; border-top: 1px solid var(--line); }
+.client-table :is(th, td).num { padding-left: 24px; text-align: right; white-space: nowrap; }
+.client-table :is(th, td):first-child { width: 28%; }
+.client-table td:last-child { width: 40px; text-align: right; color: var(--ink-3); }
+.client-table td svg { display: block; margin-left: auto; }
+.client-table tbody tr { position: relative; }
+.client-table tbody tr:hover { background: var(--soft); }
+.client-table a { font-weight: 500; text-decoration: none; }
+/* The name is the link, and the whole row is its target. */
+.client-table a::after { content: ""; position: absolute; inset: 0; }
+
+.client-terms { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+.client-terms table { width: 100%; margin: 8px 0 12px; border-collapse: collapse; white-space: nowrap; }
+.client-terms :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; }
+.client-terms th { font-size: 14px; color: var(--ink-3); }
+.client-terms :is(th, td):first-child { text-align: left; }
+.client-terms td svg { margin-right: 12px; color: var(--ink-3); vertical-align: -4px; }
+.do-not-return ul { margin: 8px 0 16px; }
+.do-not-return li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.do-not-return li small { display: block; }
+.do-not-return form { display: grid; gap: 12px; }
+.do-not-return > .quiet { margin: 10px 0 16px; }
+
+@media (max-width: 860px) {
+  .client-terms { grid-template-columns: minmax(0, 1fr); }
+  /* A phone keeps the figures that matter: what the client pays and what is left, and how many came. */
+  .client-terms :is(th, td):is(:nth-child(3), :nth-child(4)), .client-table :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
+  .client-table :is(th, td):first-child { width: 46%; }
+  .client-table .fill-bar { gap: 8px; font-size: 15px; }
+  .client-table .fill-bar > span { min-width: 20px; }
+  .client-table td:last-child { width: 24px; }
+}
