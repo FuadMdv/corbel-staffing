@@ -4,7 +4,6 @@ import { ChartColumnStacked } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { SeatsChart, SeatsLegend, type SeatDay } from "@/components/charts/SeatsChart";
-import { ClientPhoto } from "@/components/ClientPhoto";
 import { CardHead, PageHead } from "@/components/ui";
 import { count, percent } from "@/lib/format";
 import { addDays, monthDay } from "@/lib/time";
@@ -34,9 +33,9 @@ export function ClientsScreen({ clients }: { clients: ClientView[] }) {
         {worstFirst.map((client) => (
           <li key={client.id}>
             <Link className="card client" href={`/clients/${client.id}`}>
-              <ClientPhoto clientId={client.id} width={380} height={170} />
               <h2>{client.name}</h2>
               <p><strong>{percent(client.filled / client.ordered)}</strong> filled<span className="bad">{count(client.ordered - client.filled, "seat")} empty</span></p>
+              <span className="client-bar"><i style={{ width: percent(client.filled / client.ordered) }} /></span>
             </Link>
           </li>
         ))}

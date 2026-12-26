@@ -1,15 +1,13 @@
 import Link from "next/link";
-import { ClientPhoto } from "@/components/ClientPhoto";
 import { EMPTY_NAME, Seat } from "@/components/seat/Seat";
 import type { MatchView } from "@/server/board";
 
-type CrewProps = { seats: MatchView["crew"]; openSeatId: string; clientId: string };
+type CrewProps = { seats: MatchView["crew"]; openSeatId: string };
 
-/** The place and everybody on this shift. A click opens another seat. */
-export function Crew({ seats, openSeatId, clientId }: CrewProps) {
+/** Everybody on this shift. A click opens another seat. */
+export function Crew({ seats, openSeatId }: CrewProps) {
   return (
     <section className="card crew" aria-label="Crew of this shift">
-      <ClientPhoto clientId={clientId} width={300} height={150} />
       <ul>
         {seats.map((seat) => (
           <li key={seat.id}>

@@ -54,7 +54,7 @@ export function MatchScreen({ view }: { view: MatchView }) {
       </PageHead>
       {error && <p className="bad" role="alert">{error}</p>}
 
-      <Crew seats={crew} openSeatId={seat.id} clientId={seat.clientId} />
+      <Crew seats={crew} openSeatId={seat.id} />
       <div className="match-columns">
         {!seat.worker && (
           <section className="card" aria-label="Everybody on file">

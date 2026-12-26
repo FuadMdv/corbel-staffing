@@ -16,8 +16,8 @@ The company, people and clients are made up.
 | Match | One seat, the crew around it, and all 63 people on file. A row of numbers shows how many each rule stops, and a click on a number names them with the reason. The rest are ranked cards: past shifts, rest and drive. A click on one opens its points and margin. This is plain code, not AI. |
 | Orders | An order email beside the request Claude read from it, with the words behind each line marked. Missing facts become questions. A person answers them and confirms. |
 | Workers | The week as a board: who works where on each day, and who still has hours. A click on a name opens the week, the cards and the last shifts. |
-| Clients | A card for each client with a photo of the place (linked from Unsplash), the share of seats filled and the seats we left empty. Below, four weeks by day. One client opens with its own four weeks, its rates, and the people it does not want back. |
-| Margin | Each client with a photo of the place and its margin as a bar against the 22% goal, a receipt from billed to kept, and eight weeks to choose from. Managers only. |
+| Clients | A card for each client with the share of seats filled and the seats we left empty. Below, four weeks by day. One client opens with its own four weeks, its rates, and the people it does not want back. |
+| Margin | Each client with its margin as a bar against the 22% goal, a receipt from billed to kept, and eight weeks to choose from. Managers only. |
 | Offer page | What a worker opens from a text message, made for a phone: hours, place, their own hourly rate and the total for the shift. Bill rate, margin, taxes and other people's pay are never sent to it. |
 | Client page | A site supervisor sees who comes tomorrow and approves worked hours, one day at a time. |
 
