@@ -10,7 +10,7 @@ import { count, plainRange } from "@/lib/format";
 import { sieve } from "@/lib/sieve";
 import { longDate, shortDate } from "@/lib/time";
 import type { MatchView } from "@/server/board";
-import { CandidateTable } from "./CandidateTable";
+import { CandidateCards } from "./CandidateCards";
 import { Crew } from "./Crew";
 import { Funnel, type Row } from "./Funnel";
 import { PersonPanel } from "./PersonPanel";
@@ -59,7 +59,7 @@ export function MatchScreen({ view }: { view: MatchView }) {
         {!seat.worker && (
           <section className="card" aria-label="Everybody on file">
             <Funnel steps={steps} left={seat.candidates.length} open={step ? row : "left"} onOpen={setRow} />
-            {step ? <RuledOut key={step.id} step={step} /> : <CandidateTable people={seat.candidates} pickedId={seat.isAsking ? null : person?.id} onPick={setPickedId} />}
+            {step ? <RuledOut key={step.id} step={step} /> : <CandidateCards people={seat.candidates} pickedId={seat.isAsking ? null : person?.id} onPick={setPickedId} />}
           </section>
         )}
         {(seat.worker || seat.isAsking || person) && (

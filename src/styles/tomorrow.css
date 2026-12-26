@@ -5,7 +5,8 @@
 .day > .seat-place { grid-column: 2; grid-row: 1 / span 3; scroll-margin-top: calc(var(--top) + 12px); }
 .seat-place .seat-card { height: 100%; }
 
-.day-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 16px; }
+.day-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 14px; }
+.day .chart { --plot: 112px; padding-top: 28px; }
 .day-figures div + div { padding-left: 24px; border-left: 1px solid var(--line); }
 .day-figures dt { display: flex; align-items: center; gap: 9px; color: var(--ink-2); }
 .day-figures dt svg { color: var(--ink-3); }
@@ -15,7 +16,7 @@
 .shifts { padding-bottom: 10px; }
 .shifts table { width: calc(100% + 24px); margin: 10px -12px 0; border-collapse: separate; border-spacing: 0; }
 .shifts tr { position: relative; }
-.shifts td { height: 60px; padding: 0 12px; line-height: 1.25; white-space: nowrap; }
+.shifts td { height: 54px; padding: 0 12px; line-height: 1.25; white-space: nowrap; }
 .shifts td:first-child { width: 34%; border-radius: 10px 0 0 10px; }
 .shifts td:last-child { width: 24%; padding-left: 12px; border-radius: 0 10px 10px 0; }
 .shifts tr:hover td { background: var(--soft); }

@@ -18,6 +18,8 @@
 .request-line > :not(h3, .link) { grid-column: 1 / -1; }
 .request-line > p { margin-top: 2px; color: var(--ink-2); }
 
+.request-line .seats { flex-wrap: wrap; margin-top: 12px; }
+
 .request-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 12px 0 6px; }
 .request-note { color: var(--ink-3); }
 

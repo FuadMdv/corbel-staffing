@@ -1,4 +1,5 @@
 import { Goal } from "lucide-react";
+import { ClientPhoto } from "@/components/ClientPhoto";
 import { CardHead } from "@/components/ui";
 import { percent } from "@/lib/format";
 import type { MarginView } from "@/server/company";
@@ -17,6 +18,7 @@ export function ClientShares({ clients, target, openId, onOpen }: ClientSharesPr
         {byShare.map((client) => (
           <li key={client.id}>
             <button aria-pressed={client.id === openId} data-below={client.share < target || undefined} onClick={() => onOpen(client.id)}>
+              <ClientPhoto clientId={client.id} width={64} height={44} />
               <span>{client.name}</span>
               <span className="share-bar"><i style={{ width: place(client.share) }} /></span>
               <b>{percent(client.share)}</b>

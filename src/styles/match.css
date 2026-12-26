@@ -3,7 +3,7 @@
 .match-columns { display: grid; grid-template-columns: minmax(0, 1fr) 364px; gap: 16px; align-items: start; }
 .match-columns > .match-person:only-child { grid-column: 1; }
 
-.shift-picker { width: 350px; text-overflow: ellipsis; max-width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); }
+.shift-picker { width: 410px; text-overflow: ellipsis; max-width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); }
 
 /* From everybody on file to the people who can come. Each number opens its names below. */
 .funnel { display: flex; margin: 0 -12px; }
@@ -13,17 +13,14 @@
 .funnel button[aria-pressed="true"] { background: var(--frame); }
 .funnel .funnel-left strong { color: var(--accent); }
 
-.match-table { width: 100%; margin-top: 18px; border-collapse: collapse; }
-.match-table th { padding: 8px 0; font-size: 14px; font-weight: 400; color: var(--ink-3); text-align: left; }
-.match-table td { height: 60px; padding: 0; border-top: 1px solid var(--line); }
-.match-table .num { text-align: right; white-space: nowrap; }
-.match-table tr { position: relative; }
-.match-table tbody tr:hover { background: var(--soft); }
-.match-table td button { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; text-align: left; }
-/* The name is the button, and the whole row is its target. */
-.match-table td button::after { content: ""; position: absolute; inset: 0; }
-.match-table [data-open] :is(button, b) { color: var(--accent); }
-.match-table [data-open] .avatar { background: var(--accent); color: #fff; }
+.candidates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 18px; }
+.candidates button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 5px 12px; width: 100%; height: 100%; padding: 16px; border: 1px solid var(--line-strong); border-radius: 14px; background: none; text-align: left; }
+.candidates button:hover { background: var(--soft); }
+.candidates [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.candidates b { font-weight: 500; line-height: 1.25; }
+.candidates strong { grid-column: 1 / -1; margin-top: 6px; font-size: 34px; line-height: 1.15; letter-spacing: -0.035em; }
+.candidates span:not(.avatar) { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; font-size: 15px; color: var(--ink-2); }
+.candidates svg { width: 17px; height: 17px; color: var(--ink-3); }
 .match-empty { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-3); }
 
 .ruled-out { margin-top: 18px; }
@@ -63,7 +60,8 @@
   .crew ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shift-picker { width: 100%; }
   .funnel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* A phone keeps the name, the rest and the score. The other facts open with the person. */
-  .match-table :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
+  /* On a phone the score moves up beside the name. */
+  .candidates button { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .candidates strong { grid-column: auto; margin: 0; font-size: 28px; }
   .ruled-out li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }

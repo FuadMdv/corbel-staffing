@@ -1,9 +1,13 @@
 import { useState } from "react";
+import { Seat } from "@/components/seat/Seat";
 import { count, plainRange } from "@/lib/format";
 import { lineTimes, type OrderContext, type RequestLine } from "@/lib/orders";
 import { ROLES } from "@/lib/roles";
 import { clockText, shortDate } from "@/lib/time";
 import { LineControl, LINE_FIELDS } from "./LineControl";
+
+/** A longer row of seats would not be counted at a glance. */
+const MOST_SEATS = 12;
 
 type RequestLineCardProps = {
   line: RequestLine;
@@ -34,6 +38,7 @@ export function RequestLineCard({ line, context, isLocked, isActive, onChange, o
       <h3>{peopleText(line)}</h3>
       {!isLocked && <button className="link" onClick={() => setIsEditing(!isEditing)}>{isEditing ? "Done" : "Change"}</button>}
       <p>{whenAndWhere(line, context)}</p>
+      {!!line.people && line.people <= MOST_SEATS && <div className="seats" aria-hidden="true">{Array.from({ length: line.people }, (_, i) => <Seat key={i} worker={null} state="open" />)}</div>}
       {isEditing && (
         <div className="request-fields">
           {LINE_FIELDS.map(({ field, label }) => (
