@@ -47,13 +47,6 @@ describe("board", () => {
     expect(firstOpenSeatId).toBe(firstOpen.id);
   });
 
-  it("counts the chart from the same seats as the figures", async () => {
-    const { history, figures, date } = await board();
-    expect(history).toHaveLength(14);
-    expect(history.find((day) => day.date === date)).toEqual({ date, seats: figures.seats, filled: figures.filled });
-    expect(history.every((day) => day.filled <= day.seats)).toBe(true);
-  });
-
   it("adds a person's margin to the day when they say yes", async () => {
     const before = await board();
     const seatId = before.firstOpenSeatId!;

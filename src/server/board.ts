@@ -35,21 +35,6 @@ const seatsOf = (schedule: Schedule, shift: Shift) =>
     return { id: seat.id, worker: seat.workerId && workerName(schedule, seat.workerId), state: stateOf(offers), asked: askedPerson(schedule, offers) };
   });
 
-/** Days on the chart: about two weeks back from the last day on the schedule. */
-const DAYS_ON_CHART = 14;
-
-/** Seats of each day. A no-show leaves the seat empty, as the client saw it. */
-function seatsByDay(schedule: Schedule) {
-  const byDay = new Map<LocalDate, { date: LocalDate; seats: number; filled: number }>();
-  for (const { startsAt, seats } of schedule.shifts) {
-    const date = dateOf(startsAt);
-    const day = byDay.get(date) ?? { date, seats: 0, filled: 0 };
-    day.seats += seats.length;
-    day.filled += seats.filter((s) => s.workerId && s.outcome !== "no-show").length;
-    byDay.set(date, day);
-  }
-  return [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-DAYS_ON_CHART);
-}
 
 /** What the agency keeps from the people booked on one day. */
 function marginOfDay(schedule: Schedule, date: LocalDate) {
@@ -88,7 +73,6 @@ export function boardView(schedule: Schedule, date: LocalDate, role: Role) {
     days,
     figures: { seats: seats.length, filled: seats.length - empty.length, open: empty.length, asked: empty.filter((seat) => seat.state !== "open").length },
     margin: role === "manager" ? marginOfDay(schedule, date) : null,
-    history: seatsByDay(schedule),
     shifts,
     /** The screen opens with this seat. */
     firstOpenSeatId: seatToFill(shifts)?.id ?? null,

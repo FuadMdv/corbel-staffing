@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seatToFill, splitShifts } from "@/lib/coverage";
+import { seatToFill, lanesOf } from "@/lib/coverage";
 import { chartTop } from "@/lib/scale";
 
 const seat = (worker: string | null, state = "open") => ({ worker, state });
@@ -14,9 +14,9 @@ describe("empty seats", () => {
     expect(seatToFill([full])).toBeNull();
   });
 
-  it("keeps full shifts apart, but never the one that is open on the screen", () => {
-    expect(splitShifts([full, short], "short")).toEqual({ short: [short], full: [full] });
-    expect(splitShifts([full, short], "full")).toEqual({ short: [full, short], full: [] });
+  it("puts a shift on the first row that is free by the time it starts", () => {
+    const shift = (startsAt: string, endsAt: string) => ({ startsAt: `2026-12-17T${startsAt}`, endsAt: `2026-12-17T${endsAt}` });
+    expect(lanesOf([shift("05:00", "13:30"), shift("06:00", "14:30"), shift("13:30", "22:00"), shift("14:00", "22:30")])).toEqual([0, 1, 0, 2]);
   });
 });
 

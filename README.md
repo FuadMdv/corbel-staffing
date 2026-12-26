@@ -6,7 +6,7 @@ person who can legally and practically come, with the reasons and what the agenc
 
 The company, people and clients are made up.
 
-![Tomorrow's empty seats and the best match](docs/home.png)
+![The plan of tomorrow with its empty seats, and the best match for one of them](docs/home.png)
 
 ## Screens
 

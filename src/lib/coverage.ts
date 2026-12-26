@@ -1,3 +1,5 @@
+import type { LocalTime } from "./time";
+
 type SeatOnShift = { worker: string | null; state: string };
 
 export const emptySeats = <S extends SeatOnShift>(shift: { seats: S[] }) => shift.seats.filter((seat) => !seat.worker);
@@ -8,8 +10,13 @@ export function seatToFill<S extends SeatOnShift>(shifts: { seats: S[] }[]): S |
   return empty.find((seat) => seat.state === "open") ?? empty[0] ?? null;
 }
 
-/** Shifts that still need people, in the order of the day. Full ones are kept apart, except the one somebody has open. */
-export function splitShifts<T extends { id: string; seats: SeatOnShift[] }>(shifts: T[], openShiftId: string | null) {
-  const needsWork = (shift: T) => emptySeats(shift).length > 0 || shift.id === openShiftId;
-  return { short: shifts.filter(needsWork), full: shifts.filter((shift) => !needsWork(shift)) };
+/** The row of each shift in the plan of the day: the first one that is free by then, so that no two bars overlap. */
+export function lanesOf(shifts: { startsAt: LocalTime; endsAt: LocalTime }[]) {
+  const freeFrom: LocalTime[] = [];
+  return shifts.map(({ startsAt, endsAt }) => {
+    const free = freeFrom.findIndex((time) => time <= startsAt);
+    const lane = free === -1 ? freeFrom.length : free;
+    freeFrom[lane] = endsAt;
+    return lane;
+  });
 }
