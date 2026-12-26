@@ -1,10 +1,10 @@
 "use client";
 
-import { Building2, ChartColumnStacked, ChevronRight } from "lucide-react";
+import { ChartColumnStacked } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { FillBar } from "@/components/charts/FillBar";
 import { SeatsChart, SeatsLegend, type SeatDay } from "@/components/charts/SeatsChart";
+import { ClientPhoto } from "@/components/ClientPhoto";
 import { CardHead, PageHead } from "@/components/ui";
 import { count, percent } from "@/lib/format";
 import { addDays, monthDay } from "@/lib/time";
@@ -19,7 +19,7 @@ const addClients = (clients: ClientView[]): SeatDay[] =>
     return { date, seats: sameDay.reduce((sum, d) => sum + d.seats, 0), filled: sameDay.reduce((sum, d) => sum + d.filled, 0) };
   });
 
-/** Four weeks of seats over all clients, and the clients below, the one who missed the most people first. */
+/** The clients, the one who missed the most people first, and four weeks of seats over all of them. */
 export function ClientsScreen({ clients }: { clients: ClientView[] }) {
   const [day, setDay] = useState<string | null>(null);
   const worstFirst = [...clients].sort((a, b) => a.filled / a.ordered - b.filled / b.ordered);
@@ -30,28 +30,20 @@ export function ClientsScreen({ clients }: { clients: ClientView[] }) {
   return (
     <div className="page stack">
       <PageHead title={empty ? `We left ${count(empty, "seat")} empty` : "We filled every seat"} note={period} />
+      <ul className="clients">
+        {worstFirst.map((client) => (
+          <li key={client.id}>
+            <Link className="card client" href={`/clients/${client.id}`}>
+              <ClientPhoto clientId={client.id} width={380} height={170} />
+              <h2>{client.name}</h2>
+              <p><strong>{percent(client.filled / client.ordered)}</strong> filled<span className="bad">{count(client.ordered - client.filled, "seat")} empty</span></p>
+            </Link>
+          </li>
+        ))}
+      </ul>
       <section className="card">
         <CardHead icon={<ChartColumnStacked />} title="Seats by day"><SeatsLegend /></CardHead>
         <SeatsChart title="Seats by day" days={addClients(clients)} selected={day} onSelect={setDay} />
-      </section>
-      <section className="card client-table">
-        <CardHead icon={<Building2 />} title="Clients" />
-        <table>
-          <thead>
-            <tr><th>Client</th><th>Seats filled</th><th className="num">Share</th><th className="num">Left empty</th><th aria-label="Open" /></tr>
-          </thead>
-          <tbody>
-            {worstFirst.map((client) => (
-              <tr key={client.id}>
-                <td><Link href={`/clients/${client.id}`}>{client.name}</Link></td>
-                <td><FillBar filled={client.filled} seats={client.ordered} /></td>
-                <td className="num">{percent(client.filled / client.ordered)}</td>
-                <td className="num">{client.ordered - client.filled}</td>
-                <td><ChevronRight /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </section>
     </div>
   );

@@ -1,9 +1,7 @@
 "use client";
 
-import { UsersRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Drawer } from "@/components/Drawer";
 import { FilledSeat } from "@/components/seat/FilledSeat";
 import { OfferQueue } from "@/components/seat/OfferQueue";
 import { useSeatActions } from "@/components/seat/useSeatActions";
@@ -33,7 +31,6 @@ export function MatchScreen({ view }: { view: MatchView }) {
   const router = useRouter();
   const [row, setRow] = useState<Row>("left");
   const [pickedId, setPickedId] = useState<string | null>(null);
-  const [isCrewOpen, setIsCrewOpen] = useState(false);
   const { isBusy, error, send, answer, askNext, release } = useSeatActions(seat.id, () => router.refresh());
 
   useEffect(() => {
@@ -50,7 +47,6 @@ export function MatchScreen({ view }: { view: MatchView }) {
   return (
     <div className="page match">
       <PageHead title={titleFor(view)} note={`${seat.site}, ${seat.role.toLowerCase()}. ${longDate(seat.startsAt)}, ${plainRange(seat.startsAt, seat.endsAt)}`}>
-        <button className="btn" onClick={() => setIsCrewOpen(true)}><UsersRound />{`Crew, ${crew.filter((s) => s.worker).length} of ${crew.length}`}</button>
         <select className="shift-picker" aria-label="Shift" value={seat.shiftId} onChange={(e) => router.push(`/match?seat=${openShifts.find((s) => s.id === e.target.value)?.seatId}`)}>
           {!isListed && <option value={seat.shiftId}>{`${seat.site}, ${seat.role.toLowerCase()}, full`}</option>}
           {openShifts.map((s) => <option key={s.id} value={s.id}>{`${shortDate(s.startsAt).split(",")[0]}, ${s.role.toLowerCase()}, ${s.site}, ${s.empty} empty`}</option>)}
@@ -58,6 +54,7 @@ export function MatchScreen({ view }: { view: MatchView }) {
       </PageHead>
       {error && <p className="bad" role="alert">{error}</p>}
 
+      <Crew seats={crew} openSeatId={seat.id} clientId={seat.clientId} />
       <div className="match-columns">
         {!seat.worker && (
           <section className="card" aria-label="Everybody on file">
@@ -77,7 +74,6 @@ export function MatchScreen({ view }: { view: MatchView }) {
           </section>
         )}
       </div>
-      {isCrewOpen && <Drawer title="Crew of this shift" onClose={() => setIsCrewOpen(false)}><Crew seats={crew} openSeatId={seat.id} /></Drawer>}
     </div>
   );
 }

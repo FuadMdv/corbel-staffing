@@ -1,4 +1,4 @@
-/* Columns over a scale, and the bar with "5 of 6" in tables. */
+/* Columns over a scale. */
 
 .chart { --plot: 150px; --label: 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding-top: 34px; }
 .chart-scale { display: flex; flex-direction: column; justify-content: space-between; height: calc(var(--plot) + 20px); margin-block: -10px; font-size: 14px; line-height: 20px; color: var(--ink-3); text-align: right; }
@@ -23,10 +23,6 @@
 .legend { display: flex; gap: 18px; font-size: 15px; color: var(--ink-3); }
 .legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 4px; background: var(--filled); }
 .legend [data-missing]::before { background: var(--empty); }
-
-.fill-bar { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
-.fill-bar > span { flex: 1; min-width: 40px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
-.fill-bar i { display: block; height: 100%; border-radius: 4px; background: var(--filled); transition: width 250ms; }
 
 @media (max-width: 860px) {
   .chart { gap: 10px; }

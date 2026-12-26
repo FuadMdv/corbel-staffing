@@ -107,6 +107,7 @@ export function seatView(schedule: Schedule, seatId: string) {
   return {
     id: seat.id,
     shiftId: shift.id,
+    clientId: client.id,
     role: ROLES[shift.role].name,
     site: site.name,
     startsAt: shift.startsAt,

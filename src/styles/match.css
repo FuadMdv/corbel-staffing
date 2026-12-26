@@ -46,16 +46,21 @@
 .send { display: grid; gap: 8px; text-align: center; }
 .send .btn { height: 46px; }
 
-.crew ul { margin-inline: -10px; }
-.crew a { display: block; padding: 10px; border-radius: 8px; text-decoration: none; }
+/* The place and the people of the shift. */
+.crew { display: flex; gap: 22px; margin-bottom: 16px; padding: 8px 20px 8px 8px; }
+.crew .client-photo { width: 270px; height: 152px; }
+.crew ul { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; align-content: center; }
+.crew a { display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: 12px; line-height: 1.25; text-decoration: none; }
 .crew a:hover { background: var(--soft); }
-.crew a[data-empty] { color: var(--accent); }
-.crew a[aria-current] { background: var(--frame); }
+.crew a[aria-current] { background: var(--accent-soft); font-weight: 500; }
 
 @media (max-width: 1199px) {
   .match-columns { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
+  .crew { flex-direction: column; padding-right: 8px; }
+  .crew .client-photo { width: 100%; }
+  .crew ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shift-picker { width: 100%; }
   .funnel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* A phone keeps the name, the rest and the score. The other facts open with the person. */

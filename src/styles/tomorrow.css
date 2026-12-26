@@ -15,10 +15,9 @@
 .shifts { padding-bottom: 10px; }
 .shifts table { width: calc(100% + 24px); margin: 10px -12px 0; border-collapse: separate; border-spacing: 0; }
 .shifts tr { position: relative; }
-.shifts td { height: 47px; padding: 0 12px; line-height: 1.25; white-space: nowrap; }
-.shifts td:first-child { width: 32%; border-radius: 10px 0 0 10px; }
-.shifts td:nth-child(2) { width: 20%; color: var(--ink-3); }
-.shifts td:last-child { width: 23%; padding-left: 28px; border-radius: 0 10px 10px 0; }
+.shifts td { height: 60px; padding: 0 12px; line-height: 1.25; white-space: nowrap; }
+.shifts td:first-child { width: 34%; border-radius: 10px 0 0 10px; }
+.shifts td:last-child { width: 24%; padding-left: 12px; border-radius: 0 10px 10px 0; }
 .shifts tr:hover td { background: var(--soft); }
 .shifts tr[data-open] td { background: var(--accent-soft); }
 .shifts tr[data-open] svg { color: var(--accent); }
@@ -27,7 +26,10 @@
 .shifts td button::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .shifts td svg { color: var(--ink-3); }
 .shifts td small { display: block; font-weight: 400; color: var(--ink-3); }
-.shifts button small { display: none; color: var(--ink-3); }
+.seats { display: flex; gap: 4px; }
+.seats .avatar { width: 32px; height: 32px; }
+.seat-gap { border: 1.5px dashed var(--empty); background: #fff2f0; }
+.shifts .seat-gap svg, .seat-gap svg { width: 16px; height: 16px; color: var(--empty); }
 
 @media (max-width: 1199px) {
   .day { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
@@ -40,10 +42,12 @@
   .day-figures dt { gap: 6px; font-size: 14px; line-height: 1.25; }
   .day-figures dt svg { display: none; }
   .day-figures strong { display: block; font-size: 26px; }
-  .shifts td { height: 74px; }
-  .shifts td:first-child { width: auto; white-space: normal; }
-  .shifts td:nth-child(3) { width: 104px; padding-left: 0; border-radius: 0 10px 10px 0; }
-  .shifts td:is(:nth-child(2), :last-child) { display: none; }
-  .shifts button small { display: block; }
-  .shifts .fill-bar { display: grid; gap: 6px; text-align: right; }
+  /* The seats stand under the name of the shift. */
+  .shifts tr { display: block; padding: 10px 0; }
+  .shifts td, .shifts tr:is(:hover, [data-open]) td { background: none; }
+  .shifts tr[data-open] { border-radius: 12px; background: var(--accent-soft); }
+  .shifts td { display: block; height: auto; }
+  .shifts td:first-child { width: auto; }
+  .shifts td:nth-child(2) { padding-block: 8px; }
+  .shifts td:last-child { display: none; }
 }

@@ -1,17 +1,15 @@
-/* Clients: one table under the chart. One client: rates and do-not-return list. */
+/* Clients: a card with the place of each. One client: rates and do-not-return list. */
 
-.client-table table { width: 100%; margin-top: 8px; border-collapse: collapse; }
-.client-table th { padding: 8px 0; font-size: 14px; font-weight: 400; color: var(--ink-3); text-align: left; }
-.client-table td { height: 50px; padding: 0; border-top: 1px solid var(--line); }
-.client-table :is(th, td).num { padding-left: 24px; text-align: right; white-space: nowrap; }
-.client-table :is(th, td):first-child { width: 28%; }
-.client-table td:last-child { width: 40px; text-align: right; color: var(--ink-3); }
-.client-table td svg { display: block; margin-left: auto; }
-.client-table tbody tr { position: relative; }
-.client-table tbody tr:hover { background: var(--soft); }
-.client-table a { font-weight: 500; text-decoration: none; }
-/* The name is the link, and the whole row is its target. */
-.client-table a::after { content: ""; position: absolute; inset: 0; }
+.client-photo { display: block; flex: none; border-radius: 11px; background: var(--line); object-fit: cover; }
+.clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.client { display: block; padding: 8px 8px 18px; text-decoration: none; transition: box-shadow 150ms, transform 150ms; }
+.client:hover { box-shadow: 0 10px 28px rgb(24 28 48 / 0.12); transform: translateY(-2px); }
+.client .client-photo { width: 100%; height: 168px; }
+.client > :not(img) { margin-inline: 12px; }
+.client h2 { margin-top: 14px; font-size: 18px; }
+.client p { display: flex; align-items: baseline; gap: 6px; color: var(--ink-3); }
+.client strong { font-size: 28px; letter-spacing: -0.035em; color: var(--ink); }
+.client .bad { margin-left: auto; }
 
 .client-terms { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
 .client-terms table { width: 100%; margin: 8px 0 12px; border-collapse: collapse; white-space: nowrap; }
@@ -27,10 +25,7 @@
 
 @media (max-width: 860px) {
   .client-terms { grid-template-columns: minmax(0, 1fr); }
-  /* A phone keeps the figures that matter: what the client pays and what is left, and how many came. */
-  .client-terms :is(th, td):is(:nth-child(3), :nth-child(4)), .client-table :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
-  .client-table :is(th, td):first-child { width: 46%; }
-  .client-table .fill-bar { gap: 8px; font-size: 15px; }
-  .client-table .fill-bar > span { min-width: 20px; }
-  .client-table td:last-child { width: 24px; }
+  .clients { grid-template-columns: minmax(0, 1fr); }
+  /* A phone keeps the figures that matter: what the client pays and what is left. */
+  .client-terms :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
 }
