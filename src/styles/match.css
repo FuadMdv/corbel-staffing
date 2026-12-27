@@ -3,7 +3,7 @@
 .match-columns { display: grid; grid-template-columns: minmax(0, 1fr) 364px; gap: 16px; align-items: start; }
 .match-columns > .match-person:only-child { grid-column: 1; }
 
-.shift-picker { width: 410px; text-overflow: ellipsis; max-width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); }
+.shift-picker { width: 410px; text-overflow: ellipsis; max-width: 100%; height: 42px; padding: 0 38px 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; appearance: none; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a0a5a3' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
 
 /* From everybody on file to the people who can come. Each number opens its names below. */
 .funnel { display: flex; margin: 0 -12px; }
@@ -13,7 +13,7 @@
 .funnel button[aria-pressed="true"] { background: var(--frame); }
 .funnel .funnel-left strong { color: var(--accent); }
 
-.candidates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 18px; }
+.candidates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .candidates button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 5px 12px; width: 100%; height: 100%; padding: 16px; border: 1px solid var(--line-strong); border-radius: 14px; background: none; text-align: left; }
 .candidates button:hover { background: var(--soft); }
 .candidates [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -21,7 +21,8 @@
 .candidates strong { grid-column: 1 / -1; margin-top: 6px; font-size: 34px; line-height: 1.15; letter-spacing: -0.035em; }
 .candidates span:not(.avatar) { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; font-size: 15px; color: var(--ink-2); }
 .candidates svg { width: 17px; height: 17px; color: var(--ink-3); }
-.match-empty { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-3); }
+.match-empty { color: var(--ink-3); }
+.match-why { margin-top: 18px; }
 
 .ruled-out { margin-top: 18px; }
 .ruled-out li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
@@ -44,11 +45,11 @@
 .send .btn { height: 46px; }
 
 /* The place and the people of the shift. */
-.crew { display: flex; margin-bottom: 16px; padding: 10px 12px; }
+.crew { display: flex; margin-bottom: 16px; }
 .crew ul { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; align-content: center; }
 .crew a { display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: 12px; line-height: 1.25; text-decoration: none; }
 .crew a:hover { background: var(--soft); }
-.crew a[aria-current] { background: var(--accent-soft); font-weight: 500; }
+.crew a[aria-current] { background: var(--frame); font-weight: 500; }
 
 @media (max-width: 1199px) {
   .match-columns { grid-template-columns: minmax(0, 1fr); }

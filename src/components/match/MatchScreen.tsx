@@ -41,6 +41,7 @@ export function MatchScreen({ view }: { view: MatchView }) {
 
   const steps = sieve(seat.excluded);
   const step = steps.find((s) => s.id === row);
+  const [strictest] = [...steps].sort((a, b) => b.people.length - a.people.length);
   const person = seat.candidates.find((c) => c.id === pickedId) ?? seat.candidates[0];
   const isListed = openShifts.some((s) => s.id === seat.shiftId);
 
@@ -58,8 +59,17 @@ export function MatchScreen({ view }: { view: MatchView }) {
       <div className="match-columns">
         {!seat.worker && (
           <section className="card" aria-label="Everybody on file">
-            <Funnel steps={steps} left={seat.candidates.length} open={step ? row : "left"} onOpen={setRow} />
-            {step ? <RuledOut key={step.id} step={step} /> : <CandidateCards people={seat.candidates} pickedId={seat.isAsking ? null : person?.id} onPick={setPickedId} />}
+            {step ? (
+              <>
+                <Funnel steps={steps} left={seat.candidates.length} open={step.id} onOpen={setRow} />
+                <RuledOut key={step.id} step={step} />
+              </>
+            ) : (
+              <>
+                <CandidateCards people={seat.candidates} pickedId={seat.isAsking ? null : person?.id} onPick={setPickedId} />
+                {strictest && <button className="link match-why" onClick={() => setRow(strictest.id)}>{`Why the other ${seat.excluded.length} cannot`}</button>}
+              </>
+            )}
           </section>
         )}
         {(seat.worker || seat.isAsking || person) && (

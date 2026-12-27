@@ -7,7 +7,7 @@ type CrewProps = { seats: MatchView["crew"]; openSeatId: string };
 /** Everybody on this shift. A click opens another seat. */
 export function Crew({ seats, openSeatId }: CrewProps) {
   return (
-    <section className="card crew" aria-label="Crew of this shift">
+    <section className="crew" aria-label="Crew of this shift">
       <ul>
         {seats.map((seat) => (
           <li key={seat.id}>
