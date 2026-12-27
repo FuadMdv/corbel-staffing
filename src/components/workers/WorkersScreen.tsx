@@ -10,6 +10,7 @@ import type { WorkerRow, WorkersView } from "@/server/company";
 import { WeekBoard } from "./WeekBoard";
 import { WorkerDrawer } from "./WorkerDrawer";
 
+const FIRST_PEOPLE = 8;
 const ONE_SHIFT = 8 * HOUR;
 const hoursLeft = (person: WorkerRow) => Math.max(0, WEEK_LIMIT - person.weekMinutes);
 const shiftsLeft = (person: WorkerRow) => Math.floor(hoursLeft(person) / ONE_SHIFT);
@@ -27,6 +28,7 @@ type Filter = keyof typeof FILTERS;
 export function WorkersScreen({ view }: { view: WorkersView }) {
   const [filter, setFilter] = useState<Filter>("free");
   const [isFreeFirst, setIsFreeFirst] = useState(false);
+  const [showsAll, setShowsAll] = useState(false);
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -51,7 +53,8 @@ export function WorkersScreen({ view }: { view: WorkersView }) {
           ))}
         </div>
         </CardHead>
-        {people.length > 0 && <WeekBoard people={people} weekStart={view.weekStart} hoursLeft={(p) => (hoursLeft(p) ? shortHours(hoursLeft(p)) : "Full")} isFreeFirst={isFreeFirst} onTurn={() => setIsFreeFirst(!isFreeFirst)} onOpen={setOpenId} />}
+        {people.length > 0 && <WeekBoard people={showsAll ? people : people.slice(0, FIRST_PEOPLE)} weekStart={view.weekStart} hoursLeft={(p) => (hoursLeft(p) ? shortHours(hoursLeft(p)) : "Full")} isFreeFirst={isFreeFirst} onTurn={() => setIsFreeFirst(!isFreeFirst)} onOpen={setOpenId} />}
+        {!showsAll && people.length > FIRST_PEOPLE && <button className="link workers-more" onClick={() => setShowsAll(true)}>{`Show all ${people.length}`}</button>}
         {!people.length && <p className="quiet">Nobody by that name. Check the spelling or pick a group.</p>}
       </section>
       {open && <WorkerDrawer person={open} onClose={() => setOpenId(null)} />}

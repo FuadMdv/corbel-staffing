@@ -23,6 +23,8 @@
 .week-shift[data-done] { background: var(--accent-soft); color: var(--ink-3); }
 .week-shift[data-done] small { color: var(--ink-3); }
 
+.workers-more { margin-top: 14px; }
+
 .drawer-title { margin-top: 26px; font-size: 16px; }
 .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .facts dt { color: var(--ink-3); white-space: nowrap; }
@@ -34,4 +36,5 @@
   /* A phone has room for the name and the hours. The days open with the person. */
   .week { table-layout: auto; }
   .week :is(th, td):not(:first-child, .num) { display: none; }
+  .week :is(th, td):first-child { width: 100%; }
 }

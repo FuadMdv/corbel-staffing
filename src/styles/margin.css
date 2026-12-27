@@ -24,7 +24,8 @@
   .margin-columns { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
-  .client-shares button { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 0 12px; height: 78px; }
+  .client-shares button { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; height: 78px; }
   .share-bar { grid-row: 2; grid-column: 1 / -1; height: 28px; }
+  .client-shares b { grid-area: 1 / 2; }
   .share-bar i { top: 6px; height: 16px; }
 }
