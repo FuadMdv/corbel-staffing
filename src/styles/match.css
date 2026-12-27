@@ -11,7 +11,7 @@
 .funnel strong { margin-bottom: 4px; font-size: 30px; line-height: 1.2; letter-spacing: -0.035em; color: var(--ink); }
 .funnel button:hover { background: var(--soft); }
 .funnel button[aria-pressed="true"] { background: var(--frame); }
-.funnel .funnel-left strong { color: var(--accent); }
+.funnel .funnel-left strong { color: var(--bad); }
 
 .candidates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .candidates button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 5px 12px; width: 100%; height: 100%; padding: 16px; border: 1px solid var(--line-strong); border-radius: 14px; background: none; text-align: left; }

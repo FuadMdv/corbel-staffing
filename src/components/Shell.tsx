@@ -9,17 +9,11 @@ export type NavItem = { href: string; label: string; icon: ReactNode; count?: nu
 
 type ShellProps = { mark: ReactNode; items: NavItem[]; person: ReactNode; children: ReactNode };
 
-/** Menu on the left. On a phone it becomes a tab bar at the bottom. */
+/** Menu in the bar on top. On a phone it becomes a tab bar at the bottom. */
 export function Shell({ mark, items, person, children }: ShellProps) {
   const path = usePathname();
   const isOpen = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
-  const brand = (
-    <div className="brand">
-      <span className="brand-mark">{mark}</span>
-      Corbel Staffing
-    </div>
-  );
   const links = items.map(({ href, label, icon, count }) => (
     <Link key={href} href={href} className="nav-item" aria-current={isOpen(href) ? "page" : undefined}>
       {icon}
@@ -29,20 +23,17 @@ export function Shell({ mark, items, person, children }: ShellProps) {
   ));
 
   return (
-    <div className="app">
-      <aside className="side">
-        {brand}
+    <>
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark">{mark}</span>
+          Corbel Staffing
+        </div>
         <nav>{links}</nav>
         {person}
-      </aside>
-      <main className="main">
-        <header className="phone-bar">
-          {brand}
-          {person}
-        </header>
-        {children}
-      </main>
+      </header>
+      <main>{children}</main>
       <nav className="tabbar">{links}</nav>
-    </div>
+    </>
   );
 }

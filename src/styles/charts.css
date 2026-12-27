@@ -10,6 +10,7 @@
 .chart-plot i { width: min(58%, 34px); border-radius: 3px; background: var(--filled); }
 .chart-plot i[data-missing] { background: var(--empty); }
 .chart-plot i:first-of-type { border-radius: 7px 7px 3px 3px; }
+[aria-pressed="true"] > .chart-plot i:not([data-missing]) { background: var(--accent); }
 .chart-label { display: flex; justify-content: center; align-items: flex-end; height: var(--label); font-size: 14px; line-height: 1; color: var(--ink-3); white-space: nowrap; }
 [aria-pressed="true"] > .chart-label { font-weight: 500; color: var(--ink); }
 

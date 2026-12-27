@@ -5,9 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { callApi } from "@/components/api";
 import { PageHead } from "@/components/ui";
 import { seatToFill } from "@/lib/coverage";
-import { count, dollars } from "@/lib/format";
+import { count } from "@/lib/format";
 import { longDate, shortDate } from "@/lib/time";
 import type { BoardShift, BoardView, SeatView } from "@/server/board";
+import { DayFigures } from "./DayFigures";
 import { DayPlan } from "./DayPlan";
 import { SeatCard } from "./SeatCard";
 
@@ -16,11 +17,6 @@ const REFRESH_WHILE_ASKING = 30_000;
 function titleFor({ figures, isTomorrow, date }: BoardView) {
   const day = isTomorrow ? "tomorrow" : `on ${longDate(date).split(",")[0]}`;
   return figures.open ? `${count(figures.open, "seat is", "seats are")} empty ${day}` : `Every seat is filled ${day}`;
-}
-
-/** The manager also hears what the day brings in. */
-function noteFor({ figures: { seats, filled }, margin, date }: BoardView) {
-  return `${longDate(date)}. ${filled} of ${seats} seats are filled${margin ? `, and we keep ${dollars(margin.amount)}` : ""}.`;
 }
 
 /** The plan of one day, and the best person for the chosen seat. */
@@ -72,7 +68,7 @@ export function TomorrowScreen({ firstBoard, firstSeat }: { firstBoard: BoardVie
 
   return (
     <div className="page">
-      <PageHead title={titleFor(board)} note={noteFor(board)}>
+      <PageHead title={titleFor(board)} note={longDate(board.date)}>
         <div className="segmented">
           {board.days.map((day) => (
             <Link key={day} href={`/?day=${day}`} aria-current={day === board.date ? "page" : undefined}>{shortDate(day)}</Link>
@@ -81,6 +77,7 @@ export function TomorrowScreen({ firstBoard, firstSeat }: { firstBoard: BoardVie
       </PageHead>
       {loadError && <p className="bad" role="alert">{loadError}</p>}
 
+      <DayFigures board={board} />
       <div className="day">
         <DayPlan shifts={board.shifts} openShiftId={shiftOf(seatId)?.id ?? null} onOpen={openShift} />
         <div className="seat-place" ref={card} aria-busy={seat?.id !== (seatId ?? undefined)}>

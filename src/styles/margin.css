@@ -8,7 +8,7 @@
 .client-shares [aria-pressed="true"] { background: var(--accent-soft); }
 .client-shares b { text-align: right; }
 .share-bar { position: relative; align-self: stretch; }
-.share-bar i { position: absolute; top: 14px; height: 24px; border-radius: 6px; background: var(--filled); transition: width 250ms; }
+.share-bar i { position: absolute; top: 14px; height: 24px; border-radius: 6px; background: var(--accent); transition: width 250ms; }
 [data-below] .share-bar i { background: var(--empty); }
 .client-shares [data-below] b { color: var(--bad); }
 /* The goal runs through all bars. */

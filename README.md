@@ -6,13 +6,13 @@ person who can legally and practically come, with the reasons and what the agenc
 
 The company, people and clients are made up.
 
-![The day drawn by the hour, the shifts with open seats, and the best person for one of them](docs/home.png)
+![The day in four figures, drawn by the hour, the shifts with open seats, and the best person for one of them](docs/home.png)
 
 ## Screens
 
 | Screen | What it is for |
 | --- | --- |
-| Tomorrow | The day by the hour, a bar for every shift. A white bar still has open seats, a gray one is full, the chosen one is teal. Beside it the best person for the chosen shift, why, and the margin. One button sends the offer, and up to four more people wait in line. |
+| Tomorrow | The day by the hour, a bar for every shift. A warm bar still has open seats, a gray one is full, the chosen one is black. Beside it the best person for the chosen shift, why, and the margin. One button sends the offer, and up to four more people wait in line. |
 | Match | One seat, the crew around it, and all 63 people on file. Those who can come are ranked cards. A click on one opens its points and margin. One more click shows how many each rule stopped, by name and with the reason. This is plain code, not AI. |
 | Orders | An order email beside the request Claude read from it, with the words behind each line marked. Missing facts become questions. A person answers them and confirms. |
 | Workers | The week as a board: who works where on each day, and who still has hours. A click on a name opens the week, the cards and the last shifts. |
@@ -21,7 +21,7 @@ The company, people and clients are made up.
 | Offer page | What a worker opens from a text message, made for a phone: hours, place, their own hourly rate and the total for the shift. Bill rate, margin, taxes and other people's pay are never sent to it. |
 | Client page | A site supervisor sees who comes tomorrow and approves worked hours, one day at a time. |
 
-Switch between the branch manager, a recruiter and a client supervisor at the bottom of the menu.
+Switch between the branch manager, a recruiter and a client supervisor at the right end of the top bar.
 
 ## Run it
 

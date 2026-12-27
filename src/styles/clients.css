@@ -17,14 +17,14 @@
 .hour-split h3 svg { color: var(--ink-3); }
 .hour-split h3 span { margin-left: auto; font-size: 22px; letter-spacing: -0.03em; }
 .hour-split div { display: flex; gap: 3px; }
-.hour-split p { flex-basis: 0; min-width: 76px; padding: 12px 14px; border-radius: 4px; background: #2b3331; line-height: 1.3; white-space: nowrap; }
+.hour-split p { flex-basis: 0; min-width: 76px; padding: 12px 14px; border-radius: 4px; background: #eceeef; line-height: 1.3; white-space: nowrap; }
 .hour-split p:first-child { border-radius: 12px 4px 4px 12px; }
 .hour-split p:last-child { border-radius: 4px 12px 12px 4px; }
 .hour-split :is(b, small) { display: block; }
 .hour-split b { font-size: 18px; font-weight: 500; }
-.hour-split small { color: #b4bdba; }
-.hour-split [data-kept] { background: var(--filled); color: #06231a; }
-.hour-split [data-kept] small { color: #06231a; }
+.hour-split small { color: var(--ink-3); }
+.hour-split [data-kept] { background: var(--accent); color: #fff; }
+.hour-split [data-kept] small { color: #d5d9dc; }
 .do-not-return ul { margin: 8px 0 16px; }
 .do-not-return li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .do-not-return li small { display: block; }

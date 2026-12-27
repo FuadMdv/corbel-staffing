@@ -41,3 +41,10 @@
 .answers .btn { height: 36px; padding: 0 6px; font-size: 15px; }
 .up-next h3 { font-size: 15px; }
 .up-next li { display: flex; justify-content: space-between; height: 36px; align-items: center; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+
+/* The rest of the crew, small, under everything else. */
+.crew-faces { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.crew-faces h3 { margin-right: auto; font-size: 15px; font-weight: 400; color: var(--ink-3); }
+.crew-faces button { padding: 0; border: 0; border-radius: 50%; background: none; }
+.crew-faces .avatar { width: 34px; height: 34px; }
+.crew-faces button:hover .avatar { background: var(--accent); color: var(--on-accent); }

@@ -2,27 +2,28 @@
 
 @font-face { font-family: "Mona Sans"; src: url("/fonts/mona-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 
-:root { color-scheme: dark;
-  --ground: #0b0e0d;        /* the page behind the cards */
-  --paper: #151918;
-  --frame: #1d2322;         /* selected rows, quotes */
-  --soft: #1a1f1e;          /* hovered row */
-  --line: #232928;
-  --line-strong: #373f3d;
+:root { color-scheme: light;
+  --ground: #f1f2f3;        /* the page behind the cards */
+  --paper: #ffffff;
+  --frame: #eef0f1;         /* selected rows, quotes */
+  --soft: #f6f7f8;          /* hovered row */
+  --line: #e6e8ea;
+  --line-strong: #d3d7da;
 
-  --ink: #f2f5f4;
-  --ink-2: #c5ccca;
-  --ink-3: #949e9b;
+  --ink: #16181a;
+  --ink-2: #43494d;
+  --ink-3: #666d72;
 
-  --accent: #f2f5f4;        /* the main button */
-  --on-accent: #0b0e0d;
-  --chosen: #17795f;        /* the shift that is open */
-  --filled: #3cc796;        /* seats with a person, money we keep */
-  --empty: #e2503f;         /* seats without one, drawn on a white bar */
-  --bad: #ff8b7a;           /* late, lost, blocked */
+  --accent: #16181a;        /* the main button, the open page, the chosen shift */
+  --accent-soft: #f3f4f5;
+  --on-accent: #ffffff;
+  --filled: #b4bcc2;        /* seats with a person */
+  --empty: #f2644a;         /* seats without one, and whatever else needs somebody */
+  --empty-soft: #fdeae6;
+  --bad: #c23a20;           /* late, lost, blocked */
 
-  --shadow: none;
-  --top: 0px;               /* height of the bar above a page, only on a phone */
+  --shadow: 0 1px 2px rgb(22 24 26 / 0.04);
+  --top: 68px;              /* height of the bar above a page */
 
   --sans: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
@@ -43,11 +44,11 @@ svg.lucide { width: 19px; height: 19px; flex: none; stroke-width: 1.75; }
 .accent { color: var(--bad); }
 .quiet { color: var(--ink-3); }
 
-.avatar { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #2a3230; color: #dfe6e3; font-size: 14px; font-weight: 500; }
+.avatar { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #e6e9eb; color: #2c3135; font-size: 14px; font-weight: 500; }
 
 /* ---------- Pages ---------- */
 
-.page { max-width: 1440px; margin-inline: auto; padding: 24px 28px; }
+.page { max-width: 1440px; margin-inline: auto; padding: 8px 28px 24px; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
 .page-head h1 { font-size: 34px; line-height: 1.2; font-weight: 500; letter-spacing: -0.03em; }
 .page-head p { margin-top: 3px; color: var(--ink-3); }
@@ -70,14 +71,14 @@ svg.lucide { width: 19px; height: 19px; flex: none; stroke-width: 1.75; }
 .btn:hover:not(:disabled) { background: var(--soft); }
 .btn:disabled { color: var(--ink-3); cursor: not-allowed; }
 .btn-primary:not(:disabled) { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover:not(:disabled) { background: #d3dad7; }
+.btn-primary:hover:not(:disabled) { background: #33383c; }
 
 .link { padding: 0; border: 0; background: none; font-size: 15px; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 .link:hover { text-decoration-color: currentColor; }
 
-.segmented { display: inline-flex; max-width: 100%; padding: 3px; border-radius: 10px; background: var(--paper); }
-.segmented :is(a, button) { display: inline-flex; align-items: center; height: 32px; padding: 0 13px; border: 0; border-radius: 7px; background: none; color: var(--ink-3); text-decoration: none; white-space: nowrap; }
-.segmented :is([aria-pressed="true"], [aria-current="page"]) { background: #2f3735; color: var(--ink); }
+.segmented { display: inline-flex; max-width: 100%; padding: 4px; border: 1px solid var(--line); border-radius: 21px; background: var(--paper); }
+.segmented :is(a, button) { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: none; color: var(--ink-3); text-decoration: none; white-space: nowrap; }
+.segmented :is([aria-pressed="true"], [aria-current="page"]) { background: var(--accent); color: var(--on-accent); }
 
 .field { display: grid; gap: 5px; min-width: 0; }
 .field > span { font-size: 14px; color: var(--ink-3); }
@@ -85,13 +86,13 @@ svg.lucide { width: 19px; height: 19px; flex: none; stroke-width: 1.75; }
 .field textarea { height: auto; padding: 10px; resize: vertical; }
 
 /* Details of one row, opened over the right side of the screen. */
-.drawer { width: min(460px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--paper); color: var(--ink); box-shadow: -16px 0 40px rgb(0 0 0 / 0.4); }
-.drawer::backdrop { background: rgb(0 0 0 / 0.55); }
+.drawer { width: min(460px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--paper); color: var(--ink); box-shadow: -16px 0 40px rgb(22 24 26 / 0.14); }
+.drawer::backdrop { background: rgb(22 24 26 / 0.35); }
 .drawer-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
 .drawer-body { padding: 20px; }
 
 @media (max-width: 860px) {
-  :root { color-scheme: dark; --top: 60px; }
+  :root { --top: 60px; }
   .segmented :is(a, button) { padding: 0 9px; font-size: 15px; }
   .page { padding: 20px 16px 100px; }
   .card { padding-inline: 18px; }

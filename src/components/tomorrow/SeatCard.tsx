@@ -58,11 +58,9 @@ export function SeatCard({ shift, seat, isOutdated, onOpenSeat, onChanged }: Sea
         </section>
       )}
       {others.length > 0 && (
-        <section className="crew-list">
-          <h3>Also on this shift</h3>
-          <ul>
-            {others.map(({ id, worker }) => <li key={id}><button onClick={() => onOpenSeat(id)}><Avatar name={worker!} />{worker}</button></li>)}
-          </ul>
+        <section className="crew-faces">
+          <h3>On this shift</h3>
+          {others.map(({ id, worker }) => <button key={id} title={worker!} aria-label={worker!} onClick={() => onOpenSeat(id)}><Avatar name={worker!} /></button>)}
         </section>
       )}
     </aside>

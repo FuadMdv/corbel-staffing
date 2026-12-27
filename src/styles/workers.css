@@ -17,7 +17,7 @@
 .week button small { display: block; }
 .week .num button { justify-content: flex-end; gap: 6px; }
 .week .num svg { width: 16px; height: 16px; color: var(--ink-3); }
-.week-shift { display: block; padding: 5px 10px; border-radius: 9px; background: #17463a; line-height: 1.25; overflow: hidden; }
+.week-shift { display: block; padding: 5px 10px; border-radius: 9px; background: #dde1e4; line-height: 1.25; overflow: hidden; }
 .week-shift small { color: var(--ink-2); }
 /* Worked already: still there, but quiet. */
 .week-shift[data-done] { background: var(--accent-soft); color: var(--ink-3); }
