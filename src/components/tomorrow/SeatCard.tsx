@@ -6,6 +6,7 @@ import { FilledSeat } from "@/components/seat/FilledSeat";
 import { OfferQueue } from "@/components/seat/OfferQueue";
 import { useSeatActions } from "@/components/seat/useSeatActions";
 import { Avatar, CardHead } from "@/components/ui";
+import { ROLES } from "@/lib/roles";
 import type { BoardShift, SeatView } from "@/server/board";
 import { Match } from "./Match";
 
@@ -20,10 +21,10 @@ type SeatCardProps = {
   onChanged: () => Promise<void>;
 };
 
-function titleOf(seat: SeatView) {
+function titleOf(seat: SeatView, { roleId }: BoardShift) {
   if (seat.worker) return { title: "Booked", icon: <CircleCheck /> };
   if (seat.isAsking) return { title: "Being asked", icon: <Hourglass /> };
-  return seat.candidates.length ? { title: "Best match", icon: <UserRoundCheck /> } : { title: "Nobody can come", icon: <UserRoundX /> };
+  return seat.candidates.length ? { title: `Best ${ROLES[roleId].people[0]} to ask`, icon: <UserRoundCheck /> } : { title: "Nobody can come", icon: <UserRoundX /> };
 }
 
 /** One seat of the chosen shift: who should take it, who is being asked, or who has it. Below, the rest of the crew. */
@@ -35,8 +36,8 @@ export function SeatCard({ shift, seat, isOutdated, onOpenSeat, onChanged }: Sea
 
   return (
     <aside className="card seat-card" aria-label="Chosen shift" inert={isOutdated}>
-      <CardHead {...titleOf(seat)}>
-        {!seat.worker && <Link className="link" href={`/match?seat=${seat.id}`}>See everyone</Link>}
+      <CardHead {...titleOf(seat, shift)}>
+        {!seat.worker && <Link className="link" href={`/match?seat=${seat.id}`}>See all</Link>}
       </CardHead>
       {error && <p className="bad" role="alert">{error}</p>}
 

@@ -6,13 +6,13 @@ person who can legally and practically come, with the reasons and what the agenc
 
 The company, people and clients are made up.
 
-![The plan of tomorrow with its empty seats, and the best match for one of them](docs/home.png)
+![The day drawn by the hour, the shifts with open seats, and the best person for one of them](docs/home.png)
 
 ## Screens
 
 | Screen | What it is for |
 | --- | --- |
-| Tomorrow | Empty seats, share filled and the margin of the day. The shifts that miss people, drawn seat by seat: who has a seat, which one is empty, who is being asked. Beside it the best person for the chosen shift, why, and the margin. One button sends the offer, and up to four more people wait in line. Below, two weeks of seats by day. |
+| Tomorrow | The day by the hour, a bar for every shift. A white bar still has open seats, a gray one is full, the chosen one is teal. Beside it the best person for the chosen shift, why, and the margin. One button sends the offer, and up to four more people wait in line. |
 | Match | One seat, the crew around it, and all 63 people on file. A row of numbers shows how many each rule stops, and a click on a number names them with the reason. The rest are ranked cards: past shifts, rest and drive. A click on one opens its points and margin. This is plain code, not AI. |
 | Orders | An order email beside the request Claude read from it, with the words behind each line marked. Missing facts become questions. A person answers them and confirms. |
 | Workers | The week as a board: who works where on each day, and who still has hours. A click on a name opens the week, the cards and the last shifts. |

@@ -13,7 +13,7 @@
 .chart-label { display: flex; justify-content: center; align-items: flex-end; height: var(--label); font-size: 14px; line-height: 1; color: var(--ink-3); white-space: nowrap; }
 [aria-pressed="true"] > .chart-label { font-weight: 500; color: var(--ink); }
 
-.chart-tip { position: absolute; bottom: calc(100% + 4px); left: 50%; z-index: 2; display: none; padding: 5px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.35; white-space: nowrap; transform: translateX(-50%); }
+.chart-tip { position: absolute; bottom: calc(100% + 4px); left: 50%; z-index: 2; display: none; padding: 5px 10px; border-radius: 8px; background: var(--ink); color: var(--on-accent); font-size: 14px; line-height: 1.35; white-space: nowrap; transform: translateX(-50%); }
 .chart-columns [aria-pressed="true"] .chart-tip, .chart-columns button:hover .chart-tip { display: block; }
 .chart-columns:has(button:hover) button:not(:hover) .chart-tip { display: none; }
 /* Near the edges the note stays inside the chart. */

@@ -20,15 +20,18 @@ export function DayPlan({ shifts, openShiftId, onOpen }: DayPlanProps) {
   const columnOf = (minutes: number) => (minutes - from) / STEP + 1;
   const lanes = lanesOf(shifts);
 
+  const chosen = shifts.find(({ id }) => id === openShiftId);
+
   const marks: number[] = [];
   const markStep = HOURS_BETWEEN_MARKS * HOUR;
   for (let mark = Math.ceil(from / markStep) * markStep; mark < until; mark += markStep) marks.push(mark);
 
   return (
-    <section className="card plan" aria-label="Shifts of the day" style={{ "--steps": (until - from) / STEP } as CSSProperties}>
+    <section className="plan" aria-label="Shifts of the day" style={{ "--steps": (until - from) / STEP } as CSSProperties}>
       {marks.map((mark) => (
         <p key={mark} className="plan-mark" aria-hidden="true" style={{ gridColumnStart: columnOf(mark) }}>{clockText(fromMinutes(mark)).replace(":00", "")}</p>
       ))}
+      {chosen && <p className="plan-start" aria-hidden="true" style={{ gridColumnStart: columnOf(toMinutes(chosen.startsAt)) }}><b>{clockText(chosen.startsAt).replace(":00", "")}</b></p>}
       {shifts.map((shift, i) => (
         <ShiftBar
           key={shift.id} shift={shift} isOpen={shift.id === openShiftId} onOpen={() => onOpen(shift)}
@@ -44,10 +47,14 @@ type ShiftBarProps = { shift: BoardShift; isOpen: boolean; place: CSSProperties;
 function ShiftBar({ shift, isOpen, place, onOpen }: ShiftBarProps) {
   const missing = emptySeats(shift).length;
   const { people } = ROLES[shift.roleId];
+  const label = `${shift.site}, ${missing ? `needs ${count(missing, ...people)}` : count(shift.seats.length, ...people)}`;
   return (
-    <button className="shift-bar" style={place} aria-pressed={isOpen} data-short={missing > 0 || undefined} onClick={onOpen}>
-      <b><RoleIcon role={shift.roleId} />{shift.site}</b>
-      <span>{missing ? `Needs ${count(missing, ...people)}` : count(shift.seats.length, ...people)}<small>, {plainRange(shift.startsAt, shift.endsAt)}</small></span>
+    <button className="shift-bar" style={place} aria-pressed={isOpen} aria-label={label} data-short={missing > 0 || undefined} onClick={onOpen}>
+      <span className="shift-top">
+        <RoleIcon role={shift.roleId} />
+        <b>{shift.site}</b>
+        <small>{plainRange(shift.startsAt, shift.endsAt)}</small>
+      </span>
       <span className="seats">{shift.seats.map((seat) => <Seat key={seat.id} worker={seat.worker} state={seat.state} />)}</span>
     </button>
   );
