@@ -1,28 +1,22 @@
 /* Match: one seat, everybody on file, and the rules that decide who is left. */
 
-.match-columns { display: grid; grid-template-columns: minmax(0, 1fr) 364px; gap: 16px; align-items: start; }
-.match-columns > .match-person:only-child { grid-column: 1; }
+.match-columns { min-height: 470px; }
 
 .shift-picker { width: 410px; text-overflow: ellipsis; max-width: 100%; height: 42px; padding: 0 38px 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; appearance: none; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a0a5a3' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
 
-/* From everybody on file to the people who can come. Each number opens its names below. */
-.funnel { display: flex; margin: 0 -12px; }
-.funnel > * { display: flex; flex-direction: column; flex: 1; padding: 12px; border: 0; border-radius: 12px; background: none; font-size: 15px; line-height: 1.3; text-align: left; color: var(--ink-3); }
-.funnel strong { margin-bottom: 4px; font-size: 30px; line-height: 1.2; letter-spacing: -0.035em; color: var(--ink); }
-.funnel button:hover { background: var(--soft); }
-.funnel button[aria-pressed="true"] { background: var(--frame); }
-.funnel .funnel-left strong { color: var(--bad); }
+/* How many people each rule stopped. */
+.funnel { display: flex; gap: 8px; margin-top: 14px; }
+.funnel button { flex: 1; padding: 12px 14px; font-size: 15px; line-height: 1.3; }
+.funnel strong { display: block; margin-bottom: 2px; font-size: 28px; line-height: 1.2; letter-spacing: -0.035em; }
 
-.candidates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-.candidates button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 5px 12px; width: 100%; height: 100%; padding: 16px; border: 1px solid var(--line-strong); border-radius: 14px; background: none; text-align: left; }
-.candidates button:hover { background: var(--soft); }
-.candidates [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.candidates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 14px; }
+.candidates button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 5px 12px; width: 100%; height: 100%; padding: 16px; }
+.candidates .avatar { background: #fff; }
 .candidates b { font-weight: 500; line-height: 1.25; }
-.candidates strong { grid-column: 1 / -1; margin-top: 6px; font-size: 34px; line-height: 1.15; letter-spacing: -0.035em; }
-.candidates span:not(.avatar) { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; font-size: 15px; color: var(--ink-2); }
-.candidates svg { width: 17px; height: 17px; color: var(--ink-3); }
+.candidates strong { grid-column: 1 / -1; margin-top: 22px; font-size: 40px; line-height: 1.1; letter-spacing: -0.04em; }
+.candidates span:not(.avatar) { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; font-size: 15px; }
+.candidates svg { width: 17px; height: 17px; }
 .match-empty { color: var(--ink-3); }
-.match-why { margin-top: 18px; }
 
 .ruled-out { margin-top: 18px; }
 .ruled-out li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
@@ -41,24 +35,28 @@
 .factors dt small { display: block; line-height: 1.35; }
 .factors dd { white-space: nowrap; text-align: right; }
 
-.send { display: grid; gap: 8px; text-align: center; }
+.points div { flex-wrap: wrap; }
+.factor-bar { flex: 1 0 100%; height: 6px; margin-bottom: 4px; border-radius: 3px; background: #eceeef; }
+.factor-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+
+.send { margin-top: auto; display: grid; gap: 8px; text-align: center; }
 .send .btn { height: 46px; }
 
-/* The place and the people of the shift. */
-.crew { display: flex; margin-bottom: 16px; }
-.crew ul { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; align-content: center; }
-.crew a { display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: 12px; line-height: 1.25; text-decoration: none; }
-.crew a:hover { background: var(--soft); }
-.crew a[aria-current] { background: var(--frame); font-weight: 500; }
+.crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 14px; }
+.crew a { display: flex; align-items: center; gap: 11px; padding: 14px; border-radius: 10px; background: #eceeef; line-height: 1.25; text-decoration: none; }
+.crew .avatar:not(.seat-gap) { background: #fff; }
+.crew a[aria-current] { background: var(--accent); color: #fff; }
+.crew .seat-gap, .crew-chips .seat-gap { border: 1.5px dashed var(--empty); background: none; }
+.crew-chips { display: flex; gap: 5px; }
+.crew-chips .avatar { width: 32px; height: 32px; border-radius: 9px; }
+.crew-chips a { display: block; border-radius: 9px; text-decoration: none; }
+.crew-chips a[aria-current] { background: var(--empty-soft); }
+.crew-chips a:hover .avatar { border-color: var(--ink); background: var(--accent); color: #fff; }
 
-@media (max-width: 1199px) {
-  .match-columns { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 860px) {
-  .crew { flex-direction: column; padding-right: 8px; }
-  .crew ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .match-columns { min-height: 0; }
   .shift-picker { width: 100%; }
-  .funnel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .funnel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* On a phone the score moves up beside the name. */
   .candidates button { grid-template-columns: auto minmax(0, 1fr) auto; }
   .candidates strong { grid-column: auto; margin: 0; font-size: 28px; }

@@ -1,29 +1,21 @@
-/* Margin: a bar for each client with the goal across them, one receipt, and the weeks. */
+/* Margin: a bar for each client with the goal across them, and the weeks. */
 
-.margin-columns { display: grid; grid-template-columns: minmax(0, 1fr) 364px; gap: 16px; }
+.week-chart .chart { --plot: 300px; }
 
 .client-shares ul { margin: 12px -12px 0; }
-.client-shares button { display: grid; grid-template-columns: 190px minmax(0, 1fr) 64px; align-items: center; gap: 16px; width: 100%; height: 52px; padding: 0 12px; border: 0; border-radius: 10px; background: none; text-align: left; }
+.client-shares button { display: grid; grid-template-columns: 190px minmax(0, 1fr) 64px; align-items: center; gap: 16px; width: 100%; height: 62px; padding: 0 12px; border: 0; border-radius: 10px; background: none; text-align: left; }
 .client-shares button:hover { background: var(--soft); }
 .client-shares [aria-pressed="true"] { background: var(--accent-soft); }
 .client-shares b { text-align: right; }
 .share-bar { position: relative; align-self: stretch; }
-.share-bar i { position: absolute; top: 14px; height: 24px; border-radius: 6px; background: var(--accent); transition: width 250ms; }
+.share-bar i { position: absolute; top: 17px; height: 28px; border-radius: 6px; background: var(--accent); transition: width 250ms; }
 [data-below] .share-bar i { background: var(--empty); }
 .client-shares [data-below] b { color: var(--bad); }
 /* The goal runs through all bars. */
 .share-bar::after { content: ""; position: absolute; inset: 0 auto 0 var(--goal); width: 2px; background: var(--ink); }
 
-.receipt div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; }
-.receipt dt { color: var(--ink-3); }
-.receipt div:last-child { margin-top: 8px; padding: 16px 0 0; border-top: 1px solid var(--line-strong); }
-.receipt div:last-child dt { color: var(--ink); }
-.receipt div:last-child dd { font-size: 34px; line-height: 1.1; font-weight: 500; letter-spacing: -0.035em; }
-
-@media (max-width: 1100px) {
-  .margin-columns { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 860px) {
+  .week-chart .chart { --plot: 160px; }
   .client-shares button { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; height: 78px; }
   .share-bar { grid-row: 2; grid-column: 1 / -1; height: 28px; }
   .client-shares b { grid-area: 1 / 2; }

@@ -49,7 +49,7 @@ function ShiftBar({ shift, isOpen, place, onOpen }: ShiftBarProps) {
   const { people } = ROLES[shift.roleId];
   const label = `${shift.site}, ${missing ? `needs ${count(missing, ...people)}` : count(shift.seats.length, ...people)}`;
   return (
-    <button className="shift-bar" style={place} aria-pressed={isOpen} aria-label={label} data-short={missing > 0 || undefined} onClick={onOpen}>
+    <button className="tile shift-bar" style={place} aria-pressed={isOpen} aria-label={label} data-short={missing > 0 || undefined} onClick={onOpen}>
       <span className="shift-top">
         <RoleIcon role={shift.roleId} />
         <b>{shift.site}</b>

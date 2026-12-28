@@ -11,7 +11,7 @@ export function CandidateCards({ people, pickedId, onPick }: CandidateCardsProps
     <ul className="candidates">
       {people.map(({ id, name, score, facts }) => (
         <li key={id}>
-          <button aria-pressed={id === pickedId} onClick={() => onPick(id)}>
+          <button className="tile" aria-pressed={id === pickedId} onClick={() => onPick(id)}>
             <Avatar name={name} />
             <b>{name}</b>
             <strong>{score.total}</strong>

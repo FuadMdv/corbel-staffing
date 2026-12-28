@@ -1,10 +1,10 @@
 "use client";
 
-import { ClipboardPaste } from "lucide-react";
+import { ClipboardPaste, Mail, MailCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { callApi } from "@/components/api";
-import { PageHead } from "@/components/ui";
+import { Figure, Figures, PageHead } from "@/components/ui";
 import { count } from "@/lib/format";
 import { clockText, dateOf, shortDate } from "@/lib/time";
 import type { OrdersView } from "@/server/orders";
@@ -13,7 +13,7 @@ import { PasteEmail } from "./PasteEmail";
 
 const DONE = { confirmed: "On the schedule", "set aside": "Set aside" };
 
-/** Order emails side by side on top, and the open one with everything that was read from it. */
+/** Order emails with the number of people they ask for on top, and the open one with everything that was read from it. */
 export function OrdersScreen({ first }: { first: OrdersView }) {
   const router = useRouter();
   const [view, setView] = useState(first);
@@ -34,14 +34,17 @@ export function OrdersScreen({ first }: { first: OrdersView }) {
         <button className="btn" onClick={() => setIsPasting(true)}><ClipboardPaste /> Paste an email</button>
       </PageHead>
 
-      <nav className="order-tabs" aria-label="Order emails">
-        {view.orders.map((order) => (
-          <button key={order.id} aria-pressed={order.id === openId} onClick={() => setOpenId(order.id)}>
-            <b>{order.clientName}</b>
-            <small>{order.status === "waiting" ? receivedText(order.receivedAt) : DONE[order.status]}</small>
-          </button>
-        ))}
-      </nav>
+      <Figures label="Order emails">
+        {view.orders.map(({ id, clientName, status, receivedAt, lines }) => {
+          const people = lines.reduce((sum, line) => sum + (line.people ?? 0), 0);
+          return (
+            <Figure
+              key={id} icon={status === "waiting" ? <Mail /> : <MailCheck />} name={clientName} note={status === "waiting" ? receivedText(receivedAt) : DONE[status]}
+              value={people || "?"} onOpen={() => setOpenId(id)} isOpen={id === openId}
+            />
+          );
+        })}
+      </Figures>
 
       {open ? <OrderReview key={open.id} order={open} isSavedExample={!view.canReadNew} onDone={reload} /> : <p className="quiet">No order emails yet. Paste the first one.</p>}
       {isPasting && (

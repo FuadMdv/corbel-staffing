@@ -4,7 +4,7 @@
 .search input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); }
 .search:focus-within { border-color: var(--ink-3); }
 
-.week { width: 100%; margin-top: 12px; border-collapse: collapse; table-layout: fixed; }
+.week { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .week :is(th, td) { height: 58px; padding: 5px 4px; border-top: 1px solid var(--line); font-weight: 400; text-align: left; }
 .week thead th { position: sticky; top: var(--top); z-index: 1; height: 52px; border-top: 0; background: var(--paper); line-height: 1.25; }
 .week thead small, .week-shift small { display: block; }
@@ -19,6 +19,8 @@
 .week .num svg { width: 16px; height: 16px; color: var(--ink-3); }
 .week-shift { display: block; padding: 5px 10px; border-radius: 9px; background: #dde1e4; line-height: 1.25; overflow: hidden; }
 .week-shift small { color: var(--ink-2); }
+/* Today is black, like the chosen shift of the plan. */
+.week-shift[data-now], .week-shift[data-now] small { background: var(--accent); color: #fff; }
 /* Worked already: still there, but quiet. */
 .week-shift[data-done] { background: var(--accent-soft); color: var(--ink-3); }
 .week-shift[data-done] small { color: var(--ink-3); }

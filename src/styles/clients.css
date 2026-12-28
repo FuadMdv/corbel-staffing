@@ -1,18 +1,14 @@
-/* Clients: a card for each. One client: what an hour costs and do-not-return list. */
+/* Clients: who missed the most people. One client: what an hour costs and the do-not-return list. */
 
-.clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-.client { display: block; padding: 18px 20px 20px; text-decoration: none; transition: box-shadow 150ms, transform 150ms; }
-.client:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-.client-bar { display: block; height: 10px; margin-top: 12px; border-radius: 5px; background: var(--empty); overflow: hidden; }
+.clients { margin: 6px -10px -8px; }
+.clients a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; padding: 11px 10px; border-radius: 10px; text-decoration: none; }
+.clients a:hover { background: var(--soft); }
+.clients :is(.client-bar, small) { grid-column: 1 / -1; }
+.client-bar { display: block; height: 10px; border-radius: 5px; background: var(--empty); overflow: hidden; }
 .client-bar i { display: block; height: 100%; border-right: 2px solid var(--paper); background: var(--filled); }
-.client h2 { margin-bottom: 6px; font-size: 18px; }
-.client p { display: flex; align-items: baseline; gap: 6px; color: var(--ink-3); }
-.client strong { font-size: 28px; letter-spacing: -0.035em; color: var(--ink); }
-.client .bad { margin-left: auto; }
 
-.client-terms { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
 /* An hour of work as one bar. The widest is the dearest, so the kinds of work can be compared. */
-.hour-split { display: grid; gap: 26px; margin: 16px 0 22px; }
+.hour-split { display: grid; gap: 22px; margin: 14px 0 0; }
 .hour-split h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 16px; }
 .hour-split h3 svg { color: var(--ink-3); }
 .hour-split h3 span { margin-left: auto; font-size: 22px; letter-spacing: -0.03em; }
@@ -32,8 +28,6 @@
 .do-not-return > .quiet { margin: 10px 0 16px; }
 
 @media (max-width: 860px) {
-  .client-terms { grid-template-columns: minmax(0, 1fr); }
-  .clients { grid-template-columns: minmax(0, 1fr); }
   .hour-split p { min-width: 68px; padding-inline: 10px; }
   .hour-split [data-kept] { min-width: 80px; }
 }

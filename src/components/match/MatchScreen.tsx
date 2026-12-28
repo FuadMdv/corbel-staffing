@@ -1,12 +1,13 @@
 "use client";
 
+import { CircleDollarSign, UserRoundCheck, UserRoundX, UsersRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FilledSeat } from "@/components/seat/FilledSeat";
 import { OfferQueue } from "@/components/seat/OfferQueue";
 import { useSeatActions } from "@/components/seat/useSeatActions";
-import { PageHead } from "@/components/ui";
-import { count, plainRange } from "@/lib/format";
+import { CardHead, Figure, Figures, PageHead } from "@/components/ui";
+import { count, money, plainRange } from "@/lib/format";
 import { sieve } from "@/lib/sieve";
 import { longDate, shortDate } from "@/lib/time";
 import type { MatchView } from "@/server/board";
@@ -55,23 +56,24 @@ export function MatchScreen({ view }: { view: MatchView }) {
       </PageHead>
       {error && <p className="bad" role="alert">{error}</p>}
 
-      <Crew seats={crew} openSeatId={seat.id} />
-      <div className="match-columns">
-        {!seat.worker && (
-          <section className="card" aria-label="Everybody on file">
-            {step ? (
-              <>
-                <Funnel steps={steps} left={seat.candidates.length} open={step.id} onOpen={setRow} />
-                <RuledOut key={step.id} step={step} />
-              </>
-            ) : (
-              <>
-                <CandidateCards people={seat.candidates} pickedId={seat.isAsking ? null : person?.id} onPick={setPickedId} />
-                {strictest && <button className="link match-why" onClick={() => setRow(strictest.id)}>{`Why the other ${seat.excluded.length} cannot`}</button>}
-              </>
-            )}
-          </section>
-        )}
+      {!seat.worker && (
+        <Figures>
+          <Figure icon={<UsersRound />} name="On file" note="in this branch" value={seat.excluded.length + seat.candidates.length} />
+          <Figure icon={<UserRoundX />} name="Cannot come" note={strictest ? `${strictest.people.length} ${strictest.label.toLowerCase()}` : "Nobody is ruled out"} value={seat.excluded.length} onOpen={strictest && (() => setRow(strictest.id))} isOpen={!!step} />
+          <Figure icon={<UserRoundCheck />} name="Can come" note="passed every rule" value={seat.candidates.length} onOpen={() => setRow("left")} isOpen={!step} />
+          {person && <Figure icon={<CircleDollarSign />} name="We keep" note={`with ${person.name.split(" ")[0]}`} value={money(person.margin.margin)} />}
+        </Figures>
+      )}
+      <div className="with-panel match-columns">
+        <section className="card" aria-label={seat.worker ? "Crew of this shift" : "Everybody on file"}>
+          {seat.worker ? (
+            <><CardHead icon={<UsersRound />} title="On this shift" /><Crew seats={crew} openSeatId={seat.id} /></>
+          ) : step ? (
+            <><CardHead icon={<UserRoundX />} title="Which rule stopped them" /><Funnel steps={steps} open={step.id} onOpen={setRow} /><RuledOut key={step.id} step={step} /></>
+          ) : (
+            <><CardHead icon={<UserRoundCheck />} title="People who can come"><Crew seats={crew} openSeatId={seat.id} isSmall /></CardHead><CandidateCards people={seat.candidates} pickedId={seat.isAsking ? null : person?.id} onPick={setPickedId} /></>
+          )}
+        </section>
         {(seat.worker || seat.isAsking || person) && (
           <section className="card match-person" aria-label="Chosen person">
             {seat.worker ? (

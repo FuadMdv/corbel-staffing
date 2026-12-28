@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { RoleIcon } from "@/components/RoleIcon";
 import { Seat } from "@/components/seat/Seat";
 import { count, plainRange } from "@/lib/format";
 import { lineTimes, type OrderContext, type RequestLine } from "@/lib/orders";
@@ -34,8 +35,8 @@ function whenAndWhere(line: RequestLine, { sites }: OrderContext) {
 export function RequestLineCard({ line, context, isLocked, isActive, onChange, onActive }: RequestLineCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   return (
-    <article className="request-line" data-active={isActive || undefined} onMouseEnter={() => onActive(line.id)} onMouseLeave={() => onActive(null)}>
-      <h3>{peopleText(line)}</h3>
+    <article className="tile request-line" data-short data-active={isActive || undefined} onMouseEnter={() => onActive(line.id)} onMouseLeave={() => onActive(null)}>
+      <h3>{line.role && <RoleIcon role={line.role} />}{peopleText(line)}</h3>
       {!isLocked && <button className="link" onClick={() => setIsEditing(!isEditing)}>{isEditing ? "Done" : "Change"}</button>}
       <p>{whenAndWhere(line, context)}</p>
       {!!line.people && line.people <= MOST_SEATS && <div className="seats" aria-hidden="true">{Array.from({ length: line.people }, (_, i) => <Seat key={i} worker={null} state="open" />)}</div>}

@@ -78,7 +78,7 @@ export function TomorrowScreen({ firstBoard, firstSeat }: { firstBoard: BoardVie
       {loadError && <p className="bad" role="alert">{loadError}</p>}
 
       <DayFigures board={board} />
-      <div className="day">
+      <div className="with-panel">
         <DayPlan shifts={board.shifts} openShiftId={shiftOf(seatId)?.id ?? null} onOpen={openShift} />
         <div className="seat-place" ref={card} aria-busy={seat?.id !== (seatId ?? undefined)}>
           {seat && shownShift && <SeatCard key={seat.id} shift={shownShift} seat={seat} isOutdated={seat.id !== seatId} onOpenSeat={openSeat} onChanged={() => load(seat.id, true)} />}

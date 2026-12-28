@@ -1,28 +1,27 @@
 /* The worker's page, opened from a text message. Made for one hand and a small screen. */
 
 .offer { display: flex; flex-direction: column; max-width: 480px; min-height: 100dvh; margin-inline: auto; padding: 24px 24px 0; }
-.offer-brand { font-weight: 500; }
-.offer h1 { margin-top: 36px; font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
+.offer h1 { margin-top: 28px; font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
 .offer-next { margin-top: 12px; font-size: 18px; color: var(--ink-2); }
 .offer > .bad { margin-top: 14px; }
 
-.offer-time { margin-top: 32px; }
-.offer-time h2 { font-size: 18px; font-weight: 400; color: var(--ink-2); }
+.offer-time { margin: 28px 0 8px; padding: 18px 20px 20px; border-radius: 16px; }
+.offer-time[data-chosen] { background: var(--accent); color: #fff; }
+.offer-time h2 { font-size: 18px; }
 .offer-time :is(strong, span) { display: block; }
-.offer-time strong { margin-left: -3px; font-size: 68px; line-height: 1.1; letter-spacing: -0.05em; }
-.offer-time span { font-size: 18px; color: var(--ink-2); }
+.offer-time strong { margin: 14px 0 4px -2px; font-size: 60px; line-height: 1.05; letter-spacing: -0.05em; }
+.offer-time span { font-size: 18px; }
 
-.offer-facts { margin-top: 28px; }
-.offer-facts div { padding: 12px 0; border-top: 1px solid var(--line); }
-.offer-facts dt { font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; }
-.offer-facts dt small { margin-left: 8px; font-weight: 400; letter-spacing: 0; }
-.offer-facts dd { color: var(--ink-3); }
+/* The same numbers as in the office, one under another. */
+.offer .figures { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.offer .figure { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 13px; }
+.offer .figure i { display: grid; }
 
 .offer-ask { display: flex; gap: 8px; padding: 6px 0 28px; }
 .offer-ask input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; }
 .offer-ask .btn { height: 44px; }
 
-.offer-answer { position: sticky; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: auto -24px 0; padding: 14px 24px calc(18px + env(safe-area-inset-bottom)); background: var(--paper); }
+.offer-answer { position: sticky; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: auto -24px 0; padding: 14px 24px calc(18px + env(safe-area-inset-bottom)); background: var(--ground); }
 .offer-answer .btn { height: 54px; border-radius: 12px; font-size: 17px; }
 
 @media (min-width: 861px) {

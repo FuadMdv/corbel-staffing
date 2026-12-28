@@ -28,7 +28,7 @@ export function WeekBoard({ people, weekStart, hoursLeft, isFreeFirst, onTurn, o
             {days.map((day) => (
               <td key={day} data-today={day === TODAY || undefined}>
                 {person.week.filter((shift) => dateOf(shift.startsAt) === day).map((shift) => (
-                  <span key={shift.id} className="week-shift" data-done={shift.isDone || undefined}>{clientOf(shift.site)}<small>{startText(shift.startsAt)}</small></span>
+                  <span key={shift.id} className="week-shift" data-done={shift.isDone || undefined} data-now={(!shift.isDone && day === TODAY) || undefined}>{clientOf(shift.site)}<small>{startText(shift.startsAt)}</small></span>
                 ))}
               </td>
             ))}

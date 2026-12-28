@@ -22,11 +22,12 @@ export function PersonPanel({ person, isBest, next, isBusy, onSend }: PersonPane
       </div>
       <details name="figure" open>
         <summary><strong>{person.score.total}</strong> of 100 points</summary>
-        <dl className="factors">
+        <dl className="factors points">
           {person.score.factors.map((factor) => (
             <div key={factor.name}>
               <dt>{factor.name}<small>{factor.detail}</small></dt>
               <dd>{factor.points}<small> of {factor.outOf}</small></dd>
+              <span className="factor-bar"><i style={{ width: `${(factor.points / factor.outOf) * 100}%` }} /></span>
             </div>
           ))}
         </dl>

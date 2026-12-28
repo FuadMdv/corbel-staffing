@@ -1,4 +1,4 @@
-import { Building2, CalendarCheck2, ChartNoAxesColumn, Inbox, UserRoundCheck, UsersRound, Waypoints } from "lucide-react";
+import { Building2, CalendarCheck2, ChartNoAxesColumn, Inbox, UserRoundCheck, UsersRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { getStore } from "@/data/store";
 import { waitingOrders } from "@/server/orders";
@@ -21,7 +21,7 @@ async function menuFor(person: Person): Promise<NavItem[]> {
 /** Menu and person switch around every signed-in screen. */
 export async function AppFrame({ person, children }: { person: Person; children: ReactNode }) {
   return (
-    <Shell mark={<Waypoints />} items={await menuFor(person)} person={<PersonSwitch current={person} accounts={PEOPLE} />}>
+    <Shell items={await menuFor(person)} person={<PersonSwitch current={person} accounts={PEOPLE} />}>
       {children}
     </Shell>
   );

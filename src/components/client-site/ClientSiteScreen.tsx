@@ -1,10 +1,12 @@
 "use client";
 
+import { CalendarClock, Clock, UserRoundCheck, UserRoundPlus, UsersRound } from "lucide-react";
 import { useState } from "react";
 import { callApi, useAction } from "@/components/api";
 import { RoleIcon } from "@/components/RoleIcon";
-import { PageHead } from "@/components/ui";
-import { count, plainRange } from "@/lib/format";
+import { Seat } from "@/components/seat/Seat";
+import { CardHead, Figure, Figures, PageHead } from "@/components/ui";
+import { count, plainRange, shortHours } from "@/lib/format";
 import { longDate } from "@/lib/time";
 import type { ClientDayView } from "@/server/company";
 import { HoursToApprove } from "./HoursToApprove";
@@ -13,7 +15,9 @@ import { HoursToApprove } from "./HoursToApprove";
 export function ClientSiteScreen({ first }: { first: ClientDayView }) {
   const [view, setView] = useState(first);
   const { run, isBusy, error } = useAction();
-  const booked = view.shifts.flatMap((s) => s.people).filter(Boolean).length;
+  const places = view.shifts.flatMap((s) => s.people);
+  const booked = places.filter(Boolean).length;
+  const minutes = view.hoursToApprove.flatMap((day) => day.people).reduce((sum, p) => sum + p.minutes, 0);
   const approve = (date: string) =>
     run(async () => {
       await callApi("/api/client/hours", "POST", { date });
@@ -23,17 +27,26 @@ export function ClientSiteScreen({ first }: { first: ClientDayView }) {
   return (
     <div className="page site">
       <PageHead title={`${count(booked, "person comes", "people come")} tomorrow`} note={`${view.site}, ${longDate(view.date)}`} />
-      <div className="site-columns">
-        <div className="card">
-          {view.shifts.map((shift) => (
-            <section className="roster" key={shift.id}>
-              <h2><RoleIcon role={shift.roleId} /><span>{shift.role}<small>{plainRange(shift.startsAt, shift.endsAt)}</small></span></h2>
-              <ul>
-                {shift.people.map((name, i) => <li key={i} className={name ? undefined : "accent"}>{name ?? "Still open"}</li>)}
-              </ul>
-            </section>
-          ))}
-        </div>
+      <Figures>
+        <Figure icon={<CalendarClock />} name="Shifts" note="tomorrow" value={view.shifts.length} />
+        <Figure icon={<UserRoundCheck />} name="People come" note={`for ${count(places.length, "place")}`} value={booked} />
+        <Figure icon={<UserRoundPlus />} name="Still open" note={booked < places.length ? "We are asking people" : "Everybody is found"} value={places.length - booked} />
+        <Figure icon={<Clock />} name="Hours to approve" note={`from ${count(view.hoursToApprove.length, "day")}`} value={shortHours(minutes)} />
+      </Figures>
+      <div className="with-panel">
+        <section className="card">
+          <CardHead icon={<UsersRound />} title="Who comes" />
+          <div className="rosters">
+            {view.shifts.map((shift) => (
+              <section className="tile roster" key={shift.id} data-short={shift.people.some((name) => !name) || undefined}>
+                <h3><RoleIcon role={shift.roleId} />{shift.role}<span>{plainRange(shift.startsAt, shift.endsAt)}</span></h3>
+                <ul>
+                  {shift.people.map((name, i) => <li key={i} className="seats"><Seat worker={name} state="open" /><span>{name ?? "Still open"}</span></li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </section>
         <HoursToApprove days={view.hoursToApprove} isBusy={isBusy} error={error} onApprove={approve} />
       </div>
     </div>

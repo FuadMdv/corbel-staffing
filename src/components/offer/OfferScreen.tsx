@@ -1,7 +1,10 @@
 "use client";
 
+import { BriefcaseBusiness, CircleDollarSign, Footprints, MapPin } from "lucide-react";
 import { useState } from "react";
 import { callApi, useAction } from "@/components/api";
+import { Brand } from "@/components/Brand";
+import { Figure, Figures } from "@/components/ui";
 import { money, shortHours } from "@/lib/format";
 import { clockText, dateOf, longDate } from "@/lib/time";
 import type { OfferView } from "@/server/offers";
@@ -38,7 +41,7 @@ export function OfferScreen({ first, token }: { first: OfferView; token: string 
 
   return (
     <main className="offer">
-      <p className="offer-brand">Corbel Staffing</p>
+      <Brand />
       <h1>{HEADLINE[offer.state](offer.firstName)}</h1>
       {NEXT[offer.state] && <p className="offer-next">{NEXT[offer.state]}</p>}
       {error && <p className="bad" role="alert">{error}</p>}
@@ -62,16 +65,16 @@ function ShiftFacts({ offer }: { offer: OfferView }) {
   const overtime = pay.overtimeMinutes ? `, ${shortHours(pay.overtimeMinutes)} at ${money(pay.overtimeHourly)}` : "";
   return (
     <>
-      <section className="offer-time">
+      <section className="tile offer-time" data-chosen>
         <h2>{longDate(offer.startsAt)}</h2>
         <p><strong>{clockText(offer.startsAt)}</strong><span>{`to ${clockText(offer.endsAt)}${endsNextDay ? `, ${longDate(offer.endsAt)}` : ""}`}</span></p>
       </section>
-      <dl className="offer-facts">
-        <div><dt>{money(pay.total)}<small>before taxes</small></dt><dd>{`${money(pay.hourly)} an hour${overtime}`}</dd></div>
-        <div><dt>{offer.site}</dt><dd>{`${offer.district}, about ${offer.driveMinutes} min by car`}</dd></div>
-        <div><dt>{offer.role}</dt><dd>{`${shortHours(offer.workMinutes)} of work, ${offer.breakMinutes ? `${offer.breakMinutes} min break` : "no break"}`}</dd></div>
-        <div><dt>Bring</dt><dd>{offer.bring}</dd></div>
-      </dl>
+      <Figures>
+        <Figure icon={<CircleDollarSign />} name="Before taxes" note={`${money(pay.hourly)} an hour${overtime}`} value={money(pay.total)} />
+        <Figure icon={<MapPin />} name={offer.site} note={`${offer.district}, about ${offer.driveMinutes} min by car`} value="" />
+        <Figure icon={<BriefcaseBusiness />} name={offer.role} note={`${shortHours(offer.workMinutes)} of work, ${offer.breakMinutes ? `${offer.breakMinutes} min break` : "no break"}`} value="" />
+        <Figure icon={<Footprints />} name="Bring" note={offer.bring} value="" />
+      </Figures>
     </>
   );
 }

@@ -1,12 +1,5 @@
-/* Tomorrow: the figures of the day, its plan on the left, the chosen seat on the right. */
+/* Tomorrow: the plan of the day on the left, the chosen seat on the right. */
 
-.day-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
-.day-figures li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 13px; padding: 13px 18px 13px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
-.day-figures i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--empty-soft); color: var(--empty); }
-.day-figures small { display: block; }
-.day-figures strong { font-size: 26px; line-height: 1.1; letter-spacing: -0.035em; }
-
-.day { display: grid; grid-template-columns: minmax(0, 1fr) 364px; gap: 12px; }
 .seat-place { scroll-margin-top: calc(var(--top) + 12px); }
 .seat-place .seat-card { height: 100%; }
 
@@ -20,39 +13,16 @@
 .plan-start b { display: inline-block; padding: 3px 9px; margin-left: -1px; border-radius: 7px 7px 7px 0; background: var(--accent); color: #fff; font-size: 14px; white-space: nowrap; }
 .plan-start::after { content: ""; position: absolute; top: 38px; bottom: 0; margin-left: -1px; border-left: 2px solid var(--accent); }
 
-/* A shift that still needs somebody is warm, so the open work is the first thing seen. */
-.shift-bar { --bar: #eceeef; position: relative; display: grid; align-content: space-between; min-width: 0; margin-right: 4px; padding: 8px 11px 9px; border: 0; border-radius: 10px; background: var(--bar); line-height: 1.25; text-align: left; transition: background 0.15s; }
-.shift-bar:hover { --bar: #e2e5e7; }
-.shift-bar[data-short] { --bar: #fde3dd; }
-.shift-bar[data-short]:hover { --bar: #fbd6cd; }
-.shift-bar[aria-pressed="true"], .shift-bar[aria-pressed="true"]:hover { --bar: var(--accent); z-index: 2; color: #fff; }
+.shift-bar { position: relative; display: grid; align-content: space-between; min-width: 0; margin-right: 4px; padding: 8px 11px 9px; line-height: 1.25; }
+.shift-bar[aria-pressed="true"] { z-index: 2; }
 .shift-bar > * { min-width: 0; }
 .shift-top { display: flex; align-items: center; gap: 8px; }
 .shift-top svg { width: 18px; height: 18px; }
 .shift-top b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .shift-top small { display: none; color: inherit; }
-.shift-bar .seats { gap: 3px; }
-.shift-bar .seats .avatar { width: 25px; height: 25px; border-radius: 7px; background: #fff; color: #2c3135; font-size: 14px; font-weight: 400; letter-spacing: -0.06em; }
-.shift-bar[aria-pressed="true"] .seats .avatar { background: rgb(255 255 255 / 0.18); color: #fff; }
-.shift-bar .seats .seat-gap { border: 1.5px dashed var(--empty); background: none !important; }
-.shift-bar[aria-pressed="true"] .seats .seat-gap { border-color: #fff; }
-.shift-bar .seat-gap svg { width: 15px; height: 15px; color: var(--bad); }
-.shift-bar[aria-pressed="true"] .seat-gap svg { color: #fff; }
-
-.seats { display: flex; gap: 4px; }
-.seats .avatar { width: 32px; height: 32px; }
-.seat-gap { border: 1.5px dashed var(--ink-3); background: none; }
-.seat-gap svg { width: 16px; height: 16px; color: var(--ink); }
-
-@media (max-width: 1199px) {
-  .day { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 860px) {
   /* No room for a time scale: the shifts stand one under another and say their hours. */
   .plan { display: grid; grid-template: none / minmax(0, 1fr); grid-auto-rows: auto; padding: 12px; }
-  .day-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .day-figures li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 14px; }
-  .day-figures i { display: none; }
   .plan-mark, .plan-start { display: none; }
   .shift-bar { grid-area: auto !important; margin: 0; gap: 10px; padding: 12px; }
   .shift-top small { display: inline; }

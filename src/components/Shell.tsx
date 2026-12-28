@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { Brand } from "./Brand";
 
 /** `icon` is a rendered element, so a server component can pass the menu in. */
 export type NavItem = { href: string; label: string; icon: ReactNode; count?: number };
 
-type ShellProps = { mark: ReactNode; items: NavItem[]; person: ReactNode; children: ReactNode };
+type ShellProps = { items: NavItem[]; person: ReactNode; children: ReactNode };
 
 /** Menu in the bar on top. On a phone it becomes a tab bar at the bottom. */
-export function Shell({ mark, items, person, children }: ShellProps) {
+export function Shell({ items, person, children }: ShellProps) {
   const path = usePathname();
   const isOpen = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
@@ -25,10 +26,7 @@ export function Shell({ mark, items, person, children }: ShellProps) {
   return (
     <>
       <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark">{mark}</span>
-          Corbel Staffing
-        </div>
+        <Brand />
         <nav>{links}</nav>
         {person}
       </header>

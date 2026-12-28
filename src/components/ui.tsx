@@ -23,6 +23,16 @@ export function CardHead({ icon, title, children }: { icon: ReactNode; title: st
   );
 }
 
+/** The main numbers of a screen, side by side. */
+export const Figures = ({ children, label }: { children: ReactNode; label?: string }) => <ul className="figures" aria-label={label}>{children}</ul>;
+
+type FigureProps = { icon: ReactNode; name: ReactNode; note: ReactNode; value: ReactNode; /** Makes the number a button that opens what stands behind it. */ onOpen?: () => void; isOpen?: boolean };
+
+export function Figure({ icon, name, note, value, onOpen, isOpen }: FigureProps) {
+  const content = <><i>{icon}</i><span>{name}<small>{note}</small></span><strong>{value}</strong></>;
+  return <li>{onOpen ? <button className="figure" aria-pressed={isOpen} onClick={onOpen}>{content}</button> : <div className="figure">{content}</div>}</li>;
+}
+
 /** People are shown by their initials. */
 export const Avatar = ({ name }: { name: string }) => (
   <span className="avatar" aria-hidden="true">

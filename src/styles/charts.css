@@ -25,7 +25,11 @@
 .legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 4px; background: var(--filled); }
 .legend [data-missing]::before { background: var(--empty); }
 
+/* The main chart of a screen. */
+.tall-chart .chart { --plot: 366px; }
+
 @media (max-width: 860px) {
+  .tall-chart .chart { --plot: 190px; }
   .chart { gap: 10px; }
   .chart-label:not([data-main]) { visibility: hidden; }
 }
