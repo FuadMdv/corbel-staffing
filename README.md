@@ -1,5 +1,7 @@
 # Corbel Staffing
 
+[![Checks](https://github.com/FuadMdv/corbel-staffing/actions/workflows/checks.yml/badge.svg)](https://github.com/FuadMdv/corbel-staffing/actions/workflows/checks.yml)
+
 A shift-filling tool for a light-industrial staffing agency. Every evening a recruiter has to fill tomorrow's empty
 seats in warehouses and food plants. The tool lists the shifts that miss people. For each one it names the best
 person who can legally and practically come, with the reasons and what the agency keeps.
