@@ -1,5 +1,6 @@
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, CalendarDays, Car } from "lucide-react";
 import { Avatar } from "@/components/ui";
+import { count } from "@/lib/format";
 import type { Candidate } from "@/server/board";
 
 type CandidateCardsProps = { people: Candidate[]; pickedId: string | null | undefined; onPick: (id: string) => void };
@@ -15,7 +16,11 @@ export function CandidateCards({ people, pickedId, onPick }: CandidateCardsProps
             <Avatar name={name} />
             <b>{name}</b>
             <strong>{score.total}</strong>
-            <span><BadgeCheck />{facts.booked60 ? `Came to ${facts.shown60} of ${facts.booked60}` : "New here"}</span>
+            <ul>
+              <li><BadgeCheck />{facts.booked60 ? `Came to ${facts.shown60} of ${facts.booked60}` : "New here"}</li>
+              <li><Car />{facts.driveMinutes} min drive</li>
+              <li><CalendarDays />{facts.shiftsThisWeek ? `${count(facts.shiftsThisWeek, "shift")} this week` : "Free all week"}</li>
+            </ul>
           </button>
         </li>
       ))}
