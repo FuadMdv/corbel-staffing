@@ -1,5 +1,5 @@
 import { estimatedMaps } from "@/adapters/maps";
-import { memorySms } from "@/adapters/sms";
+import { currentSms } from "@/adapters/sms";
 import type { Store } from "@/data/store";
 import { settle } from "@/lib/attendance";
 import type { Place } from "@/lib/candidates";
@@ -11,7 +11,6 @@ import type { Client, Offer, Shift, Site, Worker } from "@/lib/types";
 import { AppError } from "./errors";
 
 export const maps = estimatedMaps;
-const sms = memorySms;
 
 /** Everything about the schedule at one moment, with waiting offers brought up to date. */
 export type Schedule = { at: LocalTime; workers: Worker[]; clients: Client[]; sites: Site[]; shifts: Shift[]; offers: Offer[] };
@@ -32,11 +31,16 @@ export async function loadSchedule(store: Store, at: LocalTime = now()): Promise
 
 /** Saves offers that were just sent and texts each person their own link. */
 export async function sendOffers(store: Store, schedule: Schedule, offers: Offer[]) {
-  await store.saveOffers(offers);
-  for (const offer of offers.filter((o) => o.status === "sent")) {
+  const saved = await store.saveOffers(offers);
+  for (const offer of saved.filter((o) => o.status === "sent")) {
     const { shift, site } = placeOf(schedule, offer.shiftId);
-    const text = `Corbel Staffing: ${ROLES[shift.role].name} at ${site.name}, ${longDate(dateOf(shift.startsAt))}, ${clockText(shift.startsAt)}. Can you take it? /offer/${offer.token}`;
-    await sms.send({ workerId: offer.workerId, text });
+    const text = `Corbel Staffing: ${ROLES[shift.role].name} at ${site.name}, ${longDate(dateOf(shift.startsAt))}, ${clockText(shift.startsAt)}. Can you take it? Answer YES or NO, or open ${process.env.APP_URL ?? ""}/offer/${offer.token}`;
+    try {
+      await currentSms().send({ workerId: offer.workerId, text });
+    } catch (error) {
+      // One bad number must not stop the others. The next person is asked when the wait is over.
+      console.error("Could not text an offer", error);
+    }
   }
 }
 

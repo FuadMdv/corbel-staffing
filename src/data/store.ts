@@ -22,7 +22,8 @@ export interface Store {
   orders(): Promise<Order[]>;
 
   /** Replaces the queue of one seat with a newer state of the same offers, or adds a new queue. */
-  saveOffers(offers: Offer[]): Promise<void>;
+  /** Saves new offers, and queued ones whose turn has come. Returns only those: two people may look at the same moment. */
+  saveOffers(offers: Offer[]): Promise<Offer[]>;
   /** Gives the seat to the person behind the offer and closes the other offers. False when the seat is taken or the person is busy. */
   takeSeat(offerId: string, at: LocalTime): Promise<boolean>;
   declineOffer(offerId: string, at: LocalTime): Promise<void>;
@@ -64,11 +65,14 @@ export function createMemoryStore(data = seed()): Store {
     orders: async () => copy(data.orders),
 
     async saveOffers(offers) {
-      for (const offer of offers) {
+      const saved = offers.filter((offer) => {
         const index = data.offers.findIndex((o) => o.id === offer.id);
         if (index === -1) data.offers.push(copy(offer));
-        else data.offers[index] = copy(offer);
-      }
+        else if (data.offers[index].status === "queued") data.offers[index] = copy(offer);
+        else return false;
+        return true;
+      });
+      return copy(saved);
     },
     async takeSeat(offerId, at) {
       const offer = offerById(offerId);

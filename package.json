@@ -9,6 +9,7 @@
     "start": "next start",
     "db:setup": "tsx scripts/setup-database.ts",
     "account": "tsx scripts/save-account.ts",
+    "phone": "tsx scripts/save-phone.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

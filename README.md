@@ -105,6 +105,19 @@ every Gmail message with the label `orders`; n8n, Zapier or a mail service can d
 - When Claude is away the request fails and the sender tries again, so no email is lost.
 - It is tested with a pretend Claude and signed requests. It has not run on a real mailbox yet.
 
+### Text messages to workers
+
+With `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` and `APP_URL` set, every offer goes out as a real text with the worker's own link.
+
+- `npm run phone -- "Full Name" <number>` saves a number. Numbers lie in a table of their own, and no screen shows them.
+- Twilio sends the answers to `POST /api/incoming-text`; put that address into the settings of the number. Only requests with Twilio's signature count.
+- A plain YES or NO works like the button on the offer page, with the same checks. "Yes, but I will be late" goes to the recruiter.
+  With two open offers a YES is not guessed: the worker gets asked to use the link.
+- Let a scheduled job call `GET /api/cron/offers` every minute with `Authorization: Bearer <CRON_SECRET>`. It asks the next person
+  after ten minutes, also when no screen is open. Two calls at once send one text.
+- When a text cannot be sent, the log says why, and the next person is asked after the usual wait.
+- US rules on business texts are the agency's job: consent of the worker, and a number registered for such messages.
+
 ## The public demo
 
 On a host with several servers the demo needs one Postgres database, or each server would show its own data.
@@ -120,7 +133,7 @@ does without a key.
 
 ## Limits
 
-- No text message is sent. A phone service plugs in at `src/adapters/sms.ts`.
+- The public demo sends no text messages. An agency with its own tables can send them through Twilio; that code has never talked to a real Twilio account.
 - Drive times are estimates from straight-line distance (`src/adapters/maps.ts`).
 - Shift times are wall-clock times, so the two nights a year when clocks change are an hour off.
-- Waiting offers move on when somebody opens a screen. A real installation needs a scheduled job for that.
+- Without the scheduled job, waiting offers move on only when somebody opens a screen.
