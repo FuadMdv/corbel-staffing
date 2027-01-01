@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { Avatar } from "@/components/ui";
-import { TODAY } from "@/lib/clock";
+import { today } from "@/lib/clock";
 import { clockText, dateOf, addDays, longDate, monthDay } from "@/lib/time";
 import type { WorkerRow } from "@/server/company";
 
@@ -17,7 +17,7 @@ export function WeekBoard({ people, weekStart, hoursLeft, isFreeFirst, onTurn, o
       <thead>
         <tr>
           <th>Person</th>
-          {days.map((day) => <th key={day} data-today={day === TODAY || undefined}>{longDate(day).slice(0, 3)}<small>{monthDay(day)}</small></th>)}
+          {days.map((day) => <th key={day} data-today={day === today() || undefined}>{longDate(day).slice(0, 3)}<small>{monthDay(day)}</small></th>)}
           <th className="num" aria-sort={isFreeFirst ? "descending" : "ascending"}><button onClick={onTurn}>Hours left{isFreeFirst ? <ArrowDown /> : <ArrowUp />}</button></th>
         </tr>
       </thead>
@@ -26,9 +26,9 @@ export function WeekBoard({ people, weekStart, hoursLeft, isFreeFirst, onTurn, o
           <tr key={person.id}>
             <th scope="row"><button onClick={() => onOpen(person.id)}><Avatar name={person.name} /><span>{person.name}<CardDue cards={person.cards} /></span></button></th>
             {days.map((day) => (
-              <td key={day} data-today={day === TODAY || undefined}>
+              <td key={day} data-today={day === today() || undefined}>
                 {person.week.filter((shift) => dateOf(shift.startsAt) === day).map((shift) => (
-                  <span key={shift.id} className="week-shift" data-done={shift.isDone || undefined} data-now={(!shift.isDone && day === TODAY) || undefined}>{clientOf(shift.site)}<small>{startText(shift.startsAt)}</small></span>
+                  <span key={shift.id} className="week-shift" data-done={shift.isDone || undefined} data-now={(!shift.isDone && day === today()) || undefined}>{clientOf(shift.site)}<small>{startText(shift.startsAt)}</small></span>
                 ))}
               </td>
             ))}

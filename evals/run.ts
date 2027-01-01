@@ -3,6 +3,8 @@ import { questionsFor } from "@/lib/orders";
 import { dateOf } from "@/lib/time";
 import { ROLE_IDS } from "@/lib/types";
 import { CASES, type OrderCase, type ReplyCase } from "./cases";
+import { LIVE_CASES } from "./live-cases";
+import { measureCalls } from "./measure";
 
 /*
  * npm run eval            replays recorded answers. It checks our code: lists, quotes, questions. Not the model.
@@ -33,11 +35,14 @@ async function checkReply({ text, recorded, expect }: ReplyCase): Promise<string
   return meaning === expect ? [] : [`expected ${expect}, got ${meaning}`];
 }
 
-let failed = 0;
-for (const testCase of CASES) {
+const cases = isLive ? [...CASES.filter((c) => !c.isOnlyRecorded), ...LIVE_CASES] : CASES;
+const save = isLive ? measureCalls() : null;
+const failed: string[] = [];
+for (const testCase of cases) {
   const problems = await (testCase.kind === "order" ? checkOrder(testCase) : checkReply(testCase)).catch((error) => [String(error)]);
-  if (problems.length) failed++;
+  if (problems.length) failed.push(testCase.name);
   console.log(`${problems.length ? "FAIL" : "ok  "}  ${testCase.name}${problems.map((p) => `\n      ${p}`).join("")}`);
 }
-console.log(`\n${CASES.length - failed} of ${CASES.length} passed, ${isLive ? "live answers" : "recorded answers"}`);
-process.exitCode = failed ? 1 : 0;
+console.log(`\n${cases.length - failed.length} of ${cases.length} passed, ${isLive ? "live answers" : "recorded answers"}`);
+await save?.({ passed: cases.length - failed.length, total: cases.length, failed });
+process.exitCode = failed.length ? 1 : 0;

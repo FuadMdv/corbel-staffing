@@ -2,7 +2,7 @@ import type { Store } from "@/data/store";
 import { readReply } from "@/lib/ai";
 import { mayCallClaude } from "@/lib/claude-limit";
 import { bookingsByWorker, checkPerson, findCandidates } from "@/lib/candidates";
-import { TODAY } from "@/lib/clock";
+import { today } from "@/lib/clock";
 import { paidMinutes } from "@/lib/hours";
 import { ownPay } from "@/lib/margin";
 import { advance, isWaiting, judgeYes, queueOffers, skipAhead } from "@/lib/offers";
@@ -22,7 +22,7 @@ export async function startOffers(store: Store, seatId: string, firstWorkerId?: 
   if (place.shift.startsAt <= schedule.at) throw new AppError(409, "This shift has already started");
   if (isWaiting(queueOf(schedule, seatId))) throw new AppError(409, "People are already being asked about this seat");
 
-  const { candidates } = findCandidates({ place, workers: schedule.workers, shifts: schedule.shifts, offers: schedule.offers, maps, today: TODAY });
+  const { candidates } = findCandidates({ place, workers: schedule.workers, shifts: schedule.shifts, offers: schedule.offers, maps, today: today() });
   if (!candidates.length) throw new AppError(409, "Nobody can take this shift right now");
   const ranked = candidates.map((c) => c.worker.id);
   if (firstWorkerId && !ranked.includes(firstWorkerId)) throw new AppError(409, "This person can no longer take the shift");

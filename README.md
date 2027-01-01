@@ -32,7 +32,8 @@ npm install
 npm run dev
 ```
 
-No keys are needed. Data lives in memory and starts fresh with the server.
+No keys are needed. Data lives in memory and starts fresh with the server. The clock of the demo
+starts at 5:20 PM on Wednesday, December 16, 2026 and runs until 11 PM of the same day.
 
 ```
 npm run typecheck
@@ -62,7 +63,47 @@ npm run build
 - A text reply gets a hint, never an action. The recruiter sees the original words and records the answer.
 
 `npm run eval` replays eight recorded answers, written by hand. They test our code around the model, not the model
-itself. `npm run eval -- --live` asks Claude and needs a key. The live run has not been done yet.
+itself. `npm run eval -- --live` asks Claude eighteen emails and replies, needs a key, and writes accuracy, time and cost to
+`evals/RESULTS.md`. The live run has not been done yet.
+
+## For an agency: its own tables and accounts
+
+The demo needs no sign-in, and a visitor can look at it as any of the example people. With `COMPANY_DATABASE_URL` set, the
+switch between people is gone: everybody signs in with an email and a password, "today" is the real day, and everything is
+kept in the tables of `supabase/migrations`. Any Postgres works; on a plain one the setup adds the few parts of Supabase the
+tables expect.
+
+```
+export COMPANY_DATABASE_URL=postgres://...
+npm run db:setup -- --example     # tables, example people and their records, moved to this week
+npm run account -- renee@corbel.example "Renee Calder"
+npm run build && npm start
+```
+
+Leave out `-- --example` for an empty agency, and add a role after the name to create the first person.
+
+- Passwords are saved as scrypt hashes, session tokens as SHA-256 hashes. A session lasts 12 hours, and a new password ends all of them.
+- After five wrong passwords the account waits 15 minutes. Whoever knows an email can cause that wait on purpose.
+- There is no screen for accounts and no "forgot password": both go through `npm run account`.
+- One change is saved at a time, and a page reads all the tables. That fits one office, not a chain of them.
+- `tests/company.test.ts` runs in memory with PGlite, and in GitHub Actions on a Postgres 17 server with an ordinary user.
+- No real company has worked on it yet.
+- A site supervisor is an account with the role `client`. Which sites they see is added with SQL to `supervisor_sites`.
+- There is no screen for clients, sites and workers. A worker without a row in `worker_details` is not ranked.
+
+### Emails straight from the mailbox
+
+`POST /api/incoming-email` takes an email from another program. `docs/gmail.gs` is a ready Google Apps Script that hands over
+every Gmail message with the label `orders`; n8n, Zapier or a mail service can do the same.
+
+- The body is JSON: `messageId`, `from`, `name`, `subject`, `text`. The header `x-timestamp` holds the time in seconds, and
+  `x-signature` is `sha256=` plus the HMAC-SHA256 of `timestamp.body` in hex, made with `INCOMING_EMAIL_SECRET`. Requests older
+  than five minutes are refused.
+- The same email is taken once, also when it arrives twice at the same moment.
+- The client is known by the contact's address. An email from anybody else is not read.
+- The order waits on `/orders` with its open questions, like a pasted one. Nothing reaches the schedule before a recruiter confirms it.
+- When Claude is away the request fails and the sender tries again, so no email is lost.
+- It is tested with a pretend Claude and signed requests. It has not run on a real mailbox yet.
 
 ## The public demo
 
@@ -72,18 +113,14 @@ On a host with several servers the demo needs one Postgres database, or each ser
 2. Set `DATABASE_URL` on the host, and `ANTHROPIC_API_KEY` for live answers.
 
 The whole state is one row (`src/lib/shared-state.ts`), and it starts over every day at 8:00 UTC and with every release. One change is
-saved at a time. That is enough for a demo. A real customer gets the tables from the other migration files.
+saved at a time. That is enough for a demo. A real customer gets the tables described above.
 
 All visitors together get `AI_CALLS_PER_DAY` calls to Claude, 40 by default (`src/lib/claude-limit.ts`). After that the app works as it
 does without a key.
 
 ## Limits
 
-- Data access goes through `src/data/store.ts`. `supabase/migrations` has the agency's own
-  tables with row level security, tested in PGlite, but the app does not use them yet.
-- The person switch stands in for sign-in. Do not put real data behind it.
 - No text message is sent. A phone service plugs in at `src/adapters/sms.ts`.
 - Drive times are estimates from straight-line distance (`src/adapters/maps.ts`).
-- The clock starts at 5:20 PM on Wednesday, December 16, 2026 and runs until 11 PM of the same day.
 - Shift times are wall-clock times, so the two nights a year when clocks change are an hour off.
 - Waiting offers move on when somebody opens a screen. A real installation needs a scheduled job for that.

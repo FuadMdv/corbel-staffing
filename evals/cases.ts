@@ -5,17 +5,21 @@ import type { Reply } from "@/lib/types";
 type Line = Omit<RequestLine, "id">;
 type Meaning = NonNullable<Reply["reading"]>;
 
-/** `recorded` is the raw answer that is replayed offline. `expect` is what the app must make of it. */
+/**
+ * `recorded` is the raw answer that is replayed offline. `expect` is what the app must make of it.
+ * With `isOnlyRecorded` the answer is wrong on purpose, to show what our code does with it. A live model is not asked.
+ */
 export type OrderCase = {
   kind: "order";
   name: string;
   text: string;
   receivedAt: string;
   sites: { id: string; name: string }[];
-  recorded: unknown;
+  recorded?: unknown;
+  isOnlyRecorded?: true;
   expect: { lines: Partial<Line>[]; openQuestions: string[]; noteMentions?: RegExp };
 };
-export type ReplyCase = { kind: "reply"; name: string; text: string; recorded: Meaning; expect: Meaning["meaning"] };
+export type ReplyCase = { kind: "reply"; name: string; text: string; recorded?: Meaning; isOnlyRecorded?: true; expect: Meaning["meaning"] };
 
 const saved = (id: string) => EMAILS.find((email) => email.id === id)!;
 const REDFERN = [
@@ -53,6 +57,7 @@ export const CASES: (OrderCase | ReplyCase)[] = [
   {
     kind: "order",
     name: "drops a line whose words are not in the email",
+    isOnlyRecorded: true,
     text: "Two loaders on Friday, 7 am to 3:30 pm, please.",
     receivedAt: "2026-12-16T09:00",
     sites: LARKMOOR,

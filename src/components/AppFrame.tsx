@@ -1,8 +1,10 @@
 import { Building2, CalendarCheck2, ChartNoAxesColumn, Inbox, UserRoundCheck, UsersRound } from "lucide-react";
 import type { ReactNode } from "react";
+import { SAMPLE_PEOPLE } from "@/data/accounts";
 import { getStore } from "@/data/store";
 import { waitingOrders } from "@/server/orders";
-import { PEOPLE, type Person } from "@/server/session";
+import { isDemo, type Person } from "@/server/session";
+import { SignOut } from "./sign-in/SignOut";
 import { PersonSwitch } from "./PersonSwitch";
 import { Shell, type NavItem } from "./Shell";
 
@@ -18,10 +20,10 @@ async function menuFor(person: Person): Promise<NavItem[]> {
   return person.role === "manager" ? [...items, { href: "/margin", label: "Margin", icon: <ChartNoAxesColumn /> }] : items;
 }
 
-/** Menu and person switch around every signed-in screen. */
+/** Menu and person around every signed-in screen. The demo can switch between people. */
 export async function AppFrame({ person, children }: { person: Person; children: ReactNode }) {
   return (
-    <Shell items={await menuFor(person)} person={<PersonSwitch current={person} accounts={PEOPLE} />}>
+    <Shell items={await menuFor(person)} person={isDemo() ? <PersonSwitch current={person} accounts={SAMPLE_PEOPLE} /> : <SignOut name={person.name} />}>
       {children}
     </Shell>
   );

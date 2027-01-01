@@ -18,9 +18,9 @@ export function ClientSiteScreen({ first }: { first: ClientDayView }) {
   const places = view.shifts.flatMap((s) => s.people);
   const booked = places.filter(Boolean).length;
   const minutes = view.hoursToApprove.flatMap((day) => day.people).reduce((sum, p) => sum + p.minutes, 0);
-  const approve = (date: string) =>
+  const send = (path: string, body: object) =>
     run(async () => {
-      await callApi("/api/client/hours", "POST", { date });
+      await callApi(path, "POST", body);
       setView(await callApi<ClientDayView>("/api/client"));
     });
 
@@ -47,7 +47,7 @@ export function ClientSiteScreen({ first }: { first: ClientDayView }) {
             ))}
           </div>
         </section>
-        <HoursToApprove days={view.hoursToApprove} isBusy={isBusy} error={error} onApprove={approve} />
+        <HoursToApprove days={view.hoursToApprove} isBusy={isBusy} error={error} onApprove={(date) => send("/api/client/hours", { date })} onNoShow={(seatId) => send("/api/client/no-show", { seatId })} />
       </div>
     </div>
   );

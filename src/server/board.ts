@@ -1,5 +1,5 @@
 import { bookingsByWorker, earlierThan, findCandidates, workedOrPlanned, type Place } from "@/lib/candidates";
-import { TODAY, TOMORROW } from "@/lib/clock";
+import { today, tomorrow } from "@/lib/clock";
 import { seatToFill } from "@/lib/coverage";
 import { shortestRest } from "@/lib/hours";
 import { addMargins, marginShare, seatMargin } from "@/lib/margin";
@@ -13,7 +13,7 @@ import { maps, placeOf, seatOf, workerName, type Schedule } from "./schedule";
 /* What the staff screens show about the schedule. Only managers and recruiters may receive these. */
 
 const candidatesFor = (schedule: Schedule, place: Place) =>
-  findCandidates({ place, workers: schedule.workers, shifts: schedule.shifts, offers: schedule.offers, maps, today: TODAY });
+  findCandidates({ place, workers: schedule.workers, shifts: schedule.shifts, offers: schedule.offers, maps, today: today() });
 
 /** What a recruiter has to do about one open seat, in a few words. */
 export type SeatState = "open" | "asking" | "reply";
@@ -50,7 +50,7 @@ function marginOfDay(schedule: Schedule, date: LocalDate) {
 
 /** One day for the staff. Only a manager gets the margin of the whole day. */
 export function boardView(schedule: Schedule, date: LocalDate, role: Role) {
-  const days = [...new Set(schedule.shifts.map((s) => dateOf(s.startsAt)))].filter((d) => d >= TOMORROW).sort();
+  const days = [...new Set(schedule.shifts.map((s) => dateOf(s.startsAt)))].filter((d) => d >= tomorrow()).sort();
   const booked = schedule.shifts.filter((s) => dateOf(s.startsAt) === date).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   const shifts = booked.map((shift) => {
     const place = placeOf(schedule, shift.id);
@@ -69,7 +69,7 @@ export function boardView(schedule: Schedule, date: LocalDate, role: Role) {
   const empty = seats.filter((seat) => !seat.worker);
   return {
     date,
-    isTomorrow: date === TOMORROW,
+    isTomorrow: date === tomorrow(),
     days,
     figures: { seats: seats.length, filled: seats.length - empty.length, open: empty.length, asked: empty.filter((seat) => seat.state !== "open").length },
     margin: role === "manager" ? marginOfDay(schedule, date) : null,
@@ -130,7 +130,7 @@ export type Candidate = SeatView["candidates"][number];
 
 /** One seat with everybody who was considered for it, the rest of the crew, and the other shifts that need people. */
 export function matchView(schedule: Schedule, askedSeatId: string | null) {
-  const ahead = schedule.shifts.filter((s) => dateOf(s.startsAt) >= TOMORROW).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  const ahead = schedule.shifts.filter((s) => dateOf(s.startsAt) >= tomorrow()).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   const openShifts = ahead.flatMap((shift) => {
     const seats = seatsOf(schedule, shift);
     const next = seatToFill([{ seats }]);
@@ -145,4 +145,4 @@ export type MatchView = NonNullable<ReturnType<typeof matchView>>;
 
 /** A day in the address bar may be anything. Unknown days fall back to tomorrow. */
 export const readDay = (value: string | null | undefined): LocalDate =>
-  value && /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= TOMORROW && !Number.isNaN(weekdayOf(value)) ? value : TOMORROW;
+  value && /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= tomorrow() && !Number.isNaN(weekdayOf(value)) ? value : tomorrow();

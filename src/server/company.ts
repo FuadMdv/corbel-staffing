@@ -1,5 +1,5 @@
 import { bookingsByWorker, earlierThan, showRecord, workedOrPlanned } from "@/lib/candidates";
-import { TODAY } from "@/lib/clock";
+import { today } from "@/lib/clock";
 import { paidMinutes, paidMinutesInWeek, WEEK_LIMIT, weekMinutes } from "@/lib/hours";
 import { addMargins, MARGIN_TARGET, marginShare, seatMargin, type Margin } from "@/lib/margin";
 import { CERTIFICATES, ROLES } from "@/lib/roles";
@@ -11,15 +11,14 @@ import { AppError } from "./errors";
 /* Workers, clients and money. Everything is counted from the same shifts the schedule shows. */
 
 const CARD_WARNING_DAYS = 30;
-const THIS_WEEK = weekStartOf(TODAY);
-const LAST_CLOSED_WEEK = addDays(THIS_WEEK, -7);
+const thisWeek = () => weekStartOf(today());
 
 export function workersView(schedule: Schedule) {
   const bookings = bookingsByWorker(schedule.shifts);
   const siteName = (id: string) => schedule.sites.find((s) => s.id === id)?.name ?? "";
   const people = schedule.workers.map((worker) => {
     const own = bookings.get(worker.id) ?? [];
-    const week = own.filter((b) => b.seat.outcome !== "no-show" && paidMinutesInWeek(b.shift, THIS_WEEK) > 0);
+    const week = own.filter((b) => b.seat.outcome !== "no-show" && paidMinutesInWeek(b.shift, thisWeek()) > 0);
     return {
       id: worker.id,
       name: worker.name,
@@ -29,11 +28,11 @@ export function workersView(schedule: Schedule) {
         id: card.id,
         name: CERTIFICATES[card.id],
         expires: card.expires,
-        state: card.expires <= TODAY ? ("expired" as const) : card.expires <= addDays(TODAY, CARD_WARNING_DAYS) ? ("soon" as const) : ("valid" as const),
+        state: card.expires <= today() ? ("expired" as const) : card.expires <= addDays(today(), CARD_WARNING_DAYS) ? ("soon" as const) : ("valid" as const),
       })),
       week: week.map(({ shift, seat }) => ({ id: seat.id, startsAt: shift.startsAt, endsAt: shift.endsAt, site: siteName(shift.siteId), role: ROLES[shift.role].name, isDone: seat.outcome === "worked" })),
-      weekMinutes: weekMinutes(workedOrPlanned(own), THIS_WEEK),
-      ...showRecord(own, TODAY),
+      weekMinutes: weekMinutes(workedOrPlanned(own), thisWeek()),
+      ...showRecord(own, today()),
       lastShifts: own
         .filter((b) => b.seat.outcome === "worked" || b.seat.outcome === "no-show")
         .slice(-5)
@@ -42,7 +41,7 @@ export function workersView(schedule: Schedule) {
     };
   });
   people.sort((a, b) => a.name.localeCompare(b.name));
-  return { weekStart: THIS_WEEK, people };
+  return { weekStart: thisWeek(), people };
 }
 export type WorkersView = ReturnType<typeof workersView>;
 export type WorkerRow = WorkersView["people"][number];
@@ -55,7 +54,7 @@ const DAYS_IN_WEEK = 7;
  */
 function fillHistory(schedule: Schedule, siteIds: string[]) {
   return [28, 21, 14, 7].map((daysBack) => {
-    const weekStart = addDays(THIS_WEEK, -daysBack);
+    const weekStart = addDays(thisWeek(), -daysBack);
     const shifts = schedule.shifts.filter((s) => siteIds.includes(s.siteId) && weekStartOf(dateOf(s.startsAt)) === weekStart);
     const days = Array.from({ length: DAYS_IN_WEEK }, (_, day) => ({ date: addDays(weekStart, day), seats: 0, filled: 0 }));
     for (const shift of shifts) {
@@ -97,7 +96,7 @@ export function marginView(schedule: Schedule, askedWeek: string | null) {
     const worker = schedule.workers.find((w) => w.id === workerId);
     for (const booking of own) {
       const week = weekStartOf(dateOf(booking.shift.startsAt));
-      if (!worker || booking.seat.outcome !== "worked" || week >= THIS_WEEK) continue;
+      if (!worker || booking.seat.outcome !== "worked" || week >= thisWeek()) continue;
       const { client } = placeOf(schedule, booking.shift.id);
       const byClient = perWeek.get(week) ?? new Map<string, Margin[]>();
       byClient.set(client.id, [...(byClient.get(client.id) ?? []), seatMargin(booking.shift, worker, client, earlierThan(booking, own))]);
@@ -105,7 +104,7 @@ export function marginView(schedule: Schedule, askedWeek: string | null) {
     }
   }
 
-  const weekStart = askedWeek && perWeek.has(askedWeek) ? askedWeek : LAST_CLOSED_WEEK;
+  const weekStart = askedWeek && perWeek.has(askedWeek) ? askedWeek : addDays(thisWeek(), -7);
   const selected = perWeek.get(weekStart) ?? new Map<string, Margin[]>();
   const row = (items: Margin[]) => {
     const total = addMargins(items);
@@ -123,7 +122,7 @@ export type MarginView = ReturnType<typeof marginView>;
 
 /** Only hours the client has approved go to payroll. */
 export function payrollRows(schedule: Schedule, weekStart: LocalDate): PayrollRow[] {
-  if (weekStart >= THIS_WEEK) throw new AppError(409, "This week is still open");
+  if (weekStart >= thisWeek()) throw new AppError(409, "This week is still open");
   const rows: PayrollRow[] = [];
   for (const [workerId, own] of bookingsByWorker(schedule.shifts)) {
     const minutes = weekMinutes(own.filter((b) => b.seat.hoursApproved).map((b) => b.shift), weekStart);
@@ -135,7 +134,7 @@ export function payrollRows(schedule: Schedule, weekStart: LocalDate): PayrollRo
 /** What a client's supervisor sees: own sites, names and hours. No pay, rates or margin, and no ranking. */
 export function clientDayView(schedule: Schedule, siteIds: string[], date: LocalDate) {
   const own = schedule.shifts.filter((s) => siteIds.includes(s.siteId));
-  const waiting = own.filter((s) => dateOf(s.startsAt) <= TODAY && s.seats.some((seat) => seat.outcome === "worked" && !seat.hoursApproved));
+  const waiting = own.filter((s) => dateOf(s.startsAt) <= today() && s.seats.some((seat) => seat.outcome === "worked" && !seat.hoursApproved));
   const days = [...new Set(waiting.map((s) => dateOf(s.startsAt)))].sort();
   return {
     site: schedule.sites.filter((s) => siteIds.includes(s.id)).map((s) => s.name).join(", "),

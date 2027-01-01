@@ -15,7 +15,7 @@ type ClientScreenProps = { client: ClientView; workers: { id: string; name: stri
 /** One client: when people were missing, what was agreed, and whom they do not want back. */
 export function ClientScreen({ client, workers }: ClientScreenProps) {
   const [day, setDay] = useState<string | null>(null);
-  const [work] = client.rates;
+  const work = client.rates.at(0);
   return (
     <div className="page">
       <PageHead title={client.name} note={`${client.contact.name}, ${client.contact.email}`}>
@@ -23,9 +23,9 @@ export function ClientScreen({ client, workers }: ClientScreenProps) {
       </PageHead>
       <Figures>
         <Figure icon={<UserRoundCheck />} name="Seats filled" note={`of ${client.ordered} in four weeks`} value={client.filled} />
-        <Figure icon={<UserRoundX />} name="Left empty" note={`${percent(1 - client.filled / client.ordered)} of the seats`} value={client.ordered - client.filled} />
-        <Figure icon={<Clock />} name="An hour costs" note={`for a ${work.role.toLowerCase()}`} value={money(work.bill)} />
-        <Figure icon={<CircleDollarSign />} name="We keep" note="of that hour" value={money(work.margin)} />
+        <Figure icon={<UserRoundX />} name="Left empty" note={`${percent(client.ordered ? 1 - client.filled / client.ordered : 0)} of the seats`} value={client.ordered - client.filled} />
+        {work && <Figure icon={<Clock />} name="An hour costs" note={`for a ${work.role.toLowerCase()}`} value={money(work.bill)} />}
+        {work && <Figure icon={<CircleDollarSign />} name="We keep" note="of that hour" value={money(work.margin)} />}
       </Figures>
       <div className="with-panel">
         <div className="stack">

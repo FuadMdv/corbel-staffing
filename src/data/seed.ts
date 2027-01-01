@@ -5,7 +5,7 @@ import { breakFor } from "@/lib/hours";
 import { advance, queueOffers } from "@/lib/offers";
 import type { Order } from "@/lib/orders";
 import { addDays, dateOf, endAfter, toMinutes, weekdayOf, weekStartOf, type LocalDate } from "@/lib/time";
-import type { Client, Offer, RoleId, Seat, Shift, Worker } from "@/lib/types";
+import type { Client, Offer, RoleId, Seat, Shift, Site, Worker } from "@/lib/types";
 import { CREWS, type Crew } from "./crews";
 import { EMAILS } from "./emails";
 import { PEOPLE, type PersonSeed } from "./people";
@@ -31,7 +31,7 @@ const FIXED_BOOKINGS: { name: string; crewId: string; date: LocalDate }[] = [
   { name: "Simone Archer", crewId: "redfern-early", date: "2026-12-18" },
 ];
 
-export type Data = { workers: Worker[]; clients: Client[]; shifts: Shift[]; offers: Offer[]; orders: Order[] };
+export type Data = { workers: Worker[]; clients: Client[]; sites: Site[]; shifts: Shift[]; offers: Offer[]; orders: Order[] };
 
 /** A small random generator with a fixed start, so the sample data is the same every time. */
 function seededRandom(seed: number) {
@@ -158,5 +158,5 @@ export function buildSeed(newId: () => string): Data {
       : offer,
   );
 
-  return { workers, clients, shifts, offers, orders };
+  return { workers, clients, sites: SITES, shifts, offers, orders };
 }

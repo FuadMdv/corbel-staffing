@@ -29,11 +29,14 @@ export function ClientsScreen({ clients }: { clients: ClientView[] }) {
   const [day, setDay] = useState<string | null>(null);
   const ordered = clients.reduce((sum, c) => sum + c.ordered, 0);
   const filled = clients.reduce((sum, c) => sum + c.filled, 0);
+  // Somebody who has not ordered yet has no share to show.
+  if (!ordered) return <div className="page"><PageHead title="No closed week with orders yet" note="Clients show up here with the share of seats we filled." /></div>;
   const weeks = clients[0].history;
   const period = `${monthDay(weeks[0].weekStart)} to ${monthDay(addDays(weeks.at(-1)!.weekStart, 6))}`;
   const byShare = (a: Fill, b: Fill) => a.filled / a.ordered - b.filled / b.ordered;
-  const [worst] = [...clients].sort(byShare);
-  const shown = (day ? clients.flatMap((client) => fillOn(client, day)) : clients).toSorted(byShare);
+  const active = clients.filter((client) => client.ordered);
+  const [worst] = [...active].sort(byShare);
+  const shown = (day ? clients.flatMap((client) => fillOn(client, day)) : active).toSorted(byShare);
 
   return (
     <div className="page">

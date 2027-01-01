@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createMemoryStore, type Store } from "@/data/store";
 import { bookingsByWorker, checkPerson } from "@/lib/candidates";
-import { TODAY, TOMORROW } from "@/lib/clock";
+import { now, TODAY, TOMORROW } from "@/lib/clock";
 import { rateFor, seatMargin } from "@/lib/margin";
 import { sieve } from "@/lib/sieve";
 import { boardView, matchView, seatView } from "@/server/board";
@@ -220,8 +220,22 @@ describe("company figures", () => {
   });
 
   it("counts hours approved by the client only once", async () => {
-    expect(await store.approveHours(["redfern-forest-park"], "2026-12-14")).toBeGreaterThan(0);
-    expect(await store.approveHours(["redfern-forest-park"], "2026-12-14")).toBe(0);
+    expect(await store.approveHours(["redfern-forest-park"], "2026-12-14", now())).toBeGreaterThan(0);
+    expect(await store.approveHours(["redfern-forest-park"], "2026-12-14", now())).toBe(0);
+  });
+
+  it("counts everybody booked as worked when the shift is over, until the supervisor says somebody did not come", async () => {
+    const day = "2026-12-17";
+    const nextMorning = "2026-12-18T07:00";
+    const before = await loadSchedule(store, nextMorning);
+    const shifts = before.shifts.filter((s) => s.siteId === "redfern-forest-park" && s.startsAt.startsWith(day));
+    const booked = shifts.flatMap((s) => s.seats).filter((s) => s.workerId);
+    expect(booked.every((s) => s.outcome === "worked")).toBe(true);
+
+    expect(await store.markNoShow(["fennick-austell"], booked[0].id, nextMorning)).toBe(false);
+    expect(await store.markNoShow(["redfern-forest-park"], booked[0].id, nextMorning)).toBe(true);
+    expect(await store.approveHours(["redfern-forest-park"], day, nextMorning)).toBe(booked.length - 1);
+    expect(await store.markNoShow(["redfern-forest-park"], booked[1].id, nextMorning)).toBe(false);
   });
 
   it("counts a client's month from its days", async () => {

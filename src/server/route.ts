@@ -3,22 +3,16 @@ import { z } from "zod";
 import { AppError } from "./errors";
 import { currentPerson, type Person, type Role } from "./session";
 
-type Options<Body> = {
-  /** Who may call it. "anyone" is only for the worker's link, where the secret token is the key. */
-  roles: Role[] | "anyone";
-  body?: z.ZodType<Body>;
-};
-type Call<Body> = { person: Person; params: Record<string, string>; query: URLSearchParams; body: Body };
+type Call<Body, Who> = { person: Who; params: Record<string, string>; query: URLSearchParams; body: Body };
+type Run<Body, Who> = (call: Call<Body, Who>) => Promise<unknown>;
 
 const fail = (status: number, message: string) => NextResponse.json({ error: message }, { status });
 
-/** Checks the role and the input before a route runs, and turns known errors into plain answers. */
-export function route<Body = undefined>({ roles, body }: Options<Body>, run: (call: Call<Body>) => Promise<unknown>) {
+/** Checks the person and the input before a route runs, and turns known errors into plain answers. */
+function answer<Body, Who>(body: z.ZodType<Body> | undefined, knowPerson: () => Promise<Who>, run: Run<Body, Who>) {
   return async (request: NextRequest, context: { params: Promise<Record<string, string> | undefined> }) => {
     try {
-      const person = await currentPerson();
-      if (roles !== "anyone" && !roles.includes(person.role)) return fail(403, "You do not have access to this");
-
+      const person = await knowPerson();
       // Next gives no params object to routes without a dynamic part.
       const params = z.record(z.string(), z.string().min(1).max(120)).parse((await context.params) ?? {});
       const input = body ? body.parse(await request.json().catch(() => null)) : (undefined as Body);
@@ -32,3 +26,15 @@ export function route<Body = undefined>({ roles, body }: Options<Body>, run: (ca
     }
   };
 }
+
+async function personWith(roles: Role[]) {
+  const person = await currentPerson();
+  if (!person) throw new AppError(401, "Sign in first");
+  if (!roles.includes(person.role)) throw new AppError(403, "You do not have access to this");
+  return person;
+}
+
+export const route = <Body = undefined>({ roles, body }: { roles: Role[]; body?: z.ZodType<Body> }, run: Run<Body, Person>) => answer(body, () => personWith(roles), run);
+
+/** Open to everybody. Only for the worker's link, where the secret token is the key, and for the switch of the demo. */
+export const openRoute = <Body = undefined>({ body }: { body?: z.ZodType<Body> }, run: Run<Body, null>) => answer(body, async () => null, run);

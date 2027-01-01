@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { clockAttribute } from "@/company/clock";
 import "@/styles/base.css";
 import "@/styles/shell.css";
 import "@/styles/charts.css";
@@ -20,7 +21,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" {...clockAttribute()}>
       <body>{children}</body>
     </html>
   );

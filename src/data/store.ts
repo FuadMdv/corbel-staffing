@@ -1,14 +1,17 @@
 import { randomUUID } from "node:crypto";
+import { companyDatabase } from "@/company/database";
+import { tableState } from "@/company/table-state";
+import { settle } from "@/lib/attendance";
 import type { Order, RequestLine } from "@/lib/orders";
 import { database, postgresState, sharedStore } from "@/lib/shared-state";
 import type { LocalDate, LocalTime } from "@/lib/time";
 import type { Client, DoNotReturn, Offer, Reply, Shift, Site, Worker } from "@/lib/types";
-import { SITES } from "./places";
+import { companyTables } from "@/company/tables";
 import { buildSeed } from "./seed";
 
 /**
- * Everything the app reads or writes goes through here. The memory version below runs without any keys.
- * For a real agency the same methods work on the tables in supabase/migrations.
+ * Everything the app reads or writes goes through here. The same rules work on data in memory, on the one row of the
+ * public demo and on an agency's own tables from supabase/migrations.
  */
 export interface Store {
   workers(): Promise<Worker[]>;
@@ -26,7 +29,8 @@ export interface Store {
   saveReply(offerId: string, reply: Reply): Promise<void>;
   releaseSeat(seatId: string): Promise<void>;
 
-  addOrder(order: Order): Promise<void>;
+  /** False when this order is here already. */
+  addOrder(order: Order): Promise<boolean>;
   /** Turns a waiting order into shifts in one step. False when somebody else already handled it. */
   confirmOrder(orderId: string, lines: RequestLine[], shifts: Shift[]): Promise<boolean>;
   setOrderAside(orderId: string): Promise<boolean>;
@@ -34,7 +38,9 @@ export interface Store {
   addDoNotReturn(clientId: string, entry: DoNotReturn): Promise<void>;
   removeDoNotReturn(clientId: string, workerId: string): Promise<void>;
   /** Marks worked hours as approved for one day at the given sites. Returns how many people it covered. */
-  approveHours(siteIds: string[], date: LocalDate): Promise<number>;
+  approveHours(siteIds: string[], date: LocalDate, at: LocalTime): Promise<number>;
+  /** Records that somebody did not come. False once the hours are approved, or for a seat somewhere else. */
+  markNoShow(siteIds: string[], seatId: string, at: LocalTime): Promise<boolean>;
 }
 
 const seed = () => buildSeed(randomUUID);
@@ -52,7 +58,7 @@ export function createMemoryStore(data = seed()): Store {
   return {
     workers: async () => copy(data.workers),
     clients: async () => copy(data.clients),
-    sites: async () => copy(SITES),
+    sites: async () => copy(data.sites),
     shifts: async () => copy(data.shifts),
     offers: async () => copy(data.offers),
     orders: async () => copy(data.orders),
@@ -91,7 +97,9 @@ export function createMemoryStore(data = seed()): Store {
     },
 
     async addOrder(order) {
+      if (data.orders.some(({ id }) => id === order.id)) return false;
       data.orders.unshift(copy(order));
+      return true;
     },
     async confirmOrder(orderId, lines, shifts) {
       const order = waitingOrder(orderId);
@@ -114,7 +122,8 @@ export function createMemoryStore(data = seed()): Store {
       const client = clientById(clientId);
       if (client) client.doNotReturn = client.doNotReturn.filter((e) => e.workerId !== workerId);
     },
-    async approveHours(siteIds, date) {
+    async approveHours(siteIds, date, at) {
+      settle(data.shifts, at);
       const seats = data.shifts
         .filter((shift) => siteIds.includes(shift.siteId) && shift.startsAt.startsWith(date))
         .flatMap((shift) => shift.seats)
@@ -122,13 +131,23 @@ export function createMemoryStore(data = seed()): Store {
       for (const seat of seats) seat.hoursApproved = true;
       return seats.length;
     },
+    async markNoShow(siteIds, seatId, at) {
+      settle(data.shifts, at);
+      const seat = data.shifts.filter((shift) => siteIds.includes(shift.siteId)).flatMap((shift) => shift.seats).find((s) => s.id === seatId);
+      if (seat?.outcome !== "worked" || seat.hoursApproved) return false;
+      seat.outcome = "no-show";
+      return true;
+    },
   };
 }
 
+/** The methods that change nothing. */
+export const READS = ["workers", "clients", "sites", "shifts", "offers", "orders"] as const;
+
 function openStore(): Store {
-  const db = database();
-  if (!db) return createMemoryStore();
-  return sharedStore(postgresState(db, seed), createMemoryStore, ["workers", "clients", "sites", "shifts", "offers", "orders"]);
+  const [company, demo] = [companyDatabase(), database()];
+  if (company) return sharedStore(tableState(company, companyTables), createMemoryStore, READS);
+  return demo ? sharedStore(postgresState(demo, seed), createMemoryStore, READS) : createMemoryStore();
 }
 
 // Next loads pages and API routes as separate bundles; the global keeps them on one store.

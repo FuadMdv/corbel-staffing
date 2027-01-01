@@ -1,6 +1,7 @@
 import { estimatedMaps } from "@/adapters/maps";
 import { memorySms } from "@/adapters/sms";
 import type { Store } from "@/data/store";
+import { settle } from "@/lib/attendance";
 import type { Place } from "@/lib/candidates";
 import { now } from "@/lib/clock";
 import { advance } from "@/lib/offers";
@@ -17,6 +18,7 @@ export type Schedule = { at: LocalTime; workers: Worker[]; clients: Client[]; si
 
 export async function loadSchedule(store: Store, at: LocalTime = now()): Promise<Schedule> {
   const [workers, clients, sites, shifts, saved] = await Promise.all([store.workers(), store.clients(), store.sites(), store.shifts(), store.offers()]);
+  settle(shifts, at);
   const seatIds = [...new Set(saved.filter((o) => o.status === "queued").map((o) => o.seatId))];
   const moved = seatIds.flatMap((seatId) => {
     const queue = saved.filter((o) => o.seatId === seatId);
