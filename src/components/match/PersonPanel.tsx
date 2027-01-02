@@ -27,7 +27,7 @@ export function PersonPanel({ person, isBest, next, isBusy, onSend }: PersonPane
             <div key={factor.name}>
               <dt>{factor.name}<small>{factor.detail}</small></dt>
               <dd>{factor.points}<small> of {factor.outOf}</small></dd>
-              <span className="factor-bar"><i style={{ width: `${(factor.points / factor.outOf) * 100}%` }} /></span>
+              <dd className="factor-bar" aria-hidden><i style={{ width: `${(factor.points / factor.outOf) * 100}%` }} /></dd>
             </div>
           ))}
         </dl>
